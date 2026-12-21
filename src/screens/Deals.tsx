@@ -1,257 +1,256 @@
 import { useMemo, useState } from 'react'
 import { useStore } from '../lib/store.tsx'
+import { usePrefs } from '../lib/prefs.ts'
 import { CHAIN_BY_ID } from '../data/stores.ts'
-import type { Deal, StoreLocation, UserData } from '../data/types.ts'
+import type { Deal } from '../data/types.ts'
+import { hasPicks, picksLabel } from '../data/variants.ts'
 import { Icon } from '../components/Icon.tsx'
-import { PriceTag, Sheet, Skeleton, savingText, toast } from '../components/ui.tsx'
-import { directionsUrl, endsLabel, go, historyNote, itemOf, km, kmLabel, money, scannedLabel } from '../lib/util.ts'
+import { FoodIcon } from '../components/FoodIcon.tsx'
+import { CheckRow, FilterButton, PriceTag, ProductThumb, RadioRow, Segmented, Sheet, Skeleton, StoreBadge, chainName, savingText, toast } from '../components/ui.tsx'
+import { checkedLabel, endsLabel, go, greeting, itemOf, money, plural } from '../lib/util.ts'
 import { startScan } from '../lib/github.ts'
+import { ItemSheet } from './ItemSheet.tsx'
+import { DealMap } from './DealMap.tsx'
+import { LocationSheet } from './Me.tsx'
 
-type Sort = 'price' | 'saving' | 'ending'
+type Sort = 'az' | 'saving' | 'ending' | 'store'
+const SORTS: [Sort, string, string][] = [
+  ['az', 'A to Z', 'By food name'],
+  ['saving', 'Biggest saving', 'Most off first'],
+  ['ending', 'Ending soonest', 'Last days first'],
+  ['store', 'By store', 'One trip per store'],
+]
 
-export function nearestStore(chain: string, stores: StoreLocation[] | undefined, user: UserData) {
-  if (!stores?.length || !user.location) return null
-  let best: { s: StoreLocation; d: number } | null = null
-  for (const s of stores) if (s.chain === chain) {
-    const d = km(user.location, s)
-    if (!best || d < best.d) best = { s, d }
-  }
-  return best
+interface Filters { sort: Sort; chains: string[] }
+const FKEY = 'stockpot.dealFilters'
+const loadFilters = (): Filters => { try { return { sort: 'az', chains: [], ...JSON.parse(localStorage.getItem(FKEY) ?? '{}') } } catch { return { sort: 'az', chains: [] } } }
+
+export interface Row { id: string; name: string; deals: Deal[]; similar: boolean }
+
+/** Each food on the list with its best deals (or similar products, if the person asked for those). */
+export function useDealRows(chainFilter: string[]) {
+  const { user, dealsFor, similarFor } = useStore()
+  return useMemo(() => user.watchlist.map(w => {
+    const item = itemOf(w)
+    let deals = dealsFor(w.id), similar = false
+    if (!deals.length) { deals = similarFor(w.id); similar = deals.length > 0 }
+    if (chainFilter.length) deals = deals.filter(d => chainFilter.includes(d.chain))
+    return { id: w.id, name: item.name, deals, similar }
+  }), [user.watchlist, dealsFor, similarFor, chainFilter])
 }
 
-export function Deals({ itemId }: { itemId?: string }) {
-  const { user, deals, dealsFor, loading, loadError, reload, sync, stores, history } = useStore()
-  const [chain, setChain] = useState<string | null>(null)
-  const [sort, setSort] = useState<Sort>('price')
+export function Deals({ param }: { param?: string }) {
+  const { user, deals, loading, loadError, reload, sync } = useStore()
+  const prefs = usePrefs()
+  const [filters, setFiltersState] = useState<Filters>(loadFilters)
+  const [filterOpen, setFilterOpen] = useState(false)
+  const [locOpen, setLocOpen] = useState(false)
   const [scanning, setScanning] = useState(false)
+  const view = param === 'map' ? 'map' : 'list'
+  const itemId = param && param !== 'map' ? param : undefined
 
-  const rows = useMemo(() => user.watchlist.map(w => {
-    const item = itemOf(w)
-    let list = dealsFor(w.id)
-    if (chain) list = list.filter(d => d.chain === chain)
-    return { item, list }
-  }), [user.watchlist, dealsFor, chain])
-
-  const onSale = rows.filter(r => r.list.length)
-  const notOnSale = rows.filter(r => !r.list.length)
-  const sorted = [...onSale].sort((a, b) => {
-    const A = a.list[0], B = b.list[0]
-    if (sort === 'saving') return (pct(B) ?? -1) - (pct(A) ?? -1)
-    if (sort === 'ending') return (Date.parse(A.validTo) || 9e15) - (Date.parse(B.validTo) || 9e15)
-    return a.item.name.localeCompare(b.item.name)
-  })
-
-  const chainCounts = useMemo(() => {
-    const m = new Map<string, number>()
-    for (const w of user.watchlist) for (const c of new Set(dealsFor(w.id).map(d => d.chain))) m.set(c, (m.get(c) ?? 0) + 1)
-    return [...m.entries()].sort((a, b) => b[1] - a[1])
-  }, [user.watchlist, dealsFor])
+  const setFilters = (f: Filters) => { setFiltersState(f); localStorage.setItem(FKEY, JSON.stringify(f)) }
+  const activeChains = filters.chains.filter(c => user.chains.length === 0 || user.chains.includes(c))
+  const rows = useDealRows(activeChains)
+  const allRows = useDealRows([])
+  const onSale = rows.filter(r => r.deals.length)
+  const notOnSale = allRows.filter(r => !r.deals.length)
+  const sorted = sortRows(onSale, filters.sort)
+  const savings = allRows.reduce((sum, r) => { const d = r.deals[0]; return sum + (d && !r.similar && d.was && d.price ? d.was - d.price : 0) }, 0)
+  const activeCount = (filters.sort !== 'az' ? 1 : 0) + (activeChains.length ? 1 : 0)
 
   const scanNow = async () => {
     if (!sync) return
     setScanning(true)
     try {
       await startScan(sync)
-      toast('Scan started. New deals appear in about 2 minutes.')
+      toast('Checking flyers now. New deals appear in about 2 minutes.')
       window.setTimeout(() => { reload(); setScanning(false) }, 150000)
-    } catch (e) {
-      toast((e as Error).message); setScanning(false)
-    }
+    } catch (e) { toast((e as Error).message); setScanning(false) }
   }
 
-  const sheetItem = itemId ? user.watchlist.find(w => w.id === itemId) : undefined
+  const area = user.postalCode.slice(0, 3)
 
   return (
-    <div className="page">
-      <header className="ph">
-        <div>
-          <h1>This week’s deals</h1>
-          <p className="sub">Near {user.postalCode}. {loading ? 'Loading…' : scannedLabel(deals?.scannedAt ?? null)}</p>
-        </div>
-        {sync && <button className="icon-btn" onClick={scanNow} disabled={scanning} aria-label="Scan flyers now" title="Scan flyers now"><Icon name="refresh" /></button>}
-      </header>
+    <div className={`page${view === 'map' ? ' wide' : ''}`}>
+      <div className="home-top">
+        <button className="loc-btn" onClick={() => setLocOpen(true)} aria-label={`Shopping near ${user.postalCode}. Change location`}>
+          <Icon name="stores" size={16} /><span>{area}</span><Icon name="down" size={14} />
+        </button>
+        {sync && (
+          <button className="icon-btn" onClick={scanNow} disabled={scanning} aria-label="Check flyers now" title="Check flyers now">
+            <Icon name="refresh" className={scanning ? 'spin' : undefined} />
+          </button>
+        )}
+      </div>
+      <h1 className="greeting">{greeting()}{prefs.name ? `, ${prefs.name}` : ''}</h1>
 
       {loadError && <div className="banner" role="alert"><span className="grow">{loadError}</span><button className="linkish" onClick={reload}>Try again</button></div>}
       {deals && !deals.ok && <div className="banner" role="alert"><span className="grow">{deals.message}</span></div>}
       {!loading && !deals && !loadError && (
         <div className="banner info">
-          <span className="grow">No scan results yet. {sync ? 'The first scan runs within a few minutes of setup.' : 'Connect GitHub in Settings to start the daily scan.'}</span>
-          {!sync && <button className="linkish" onClick={() => go('settings')}>Open Settings</button>}
+          <span className="grow">No deals checked yet. {sync ? 'The first check runs within a few minutes of setup.' : 'Connect GitHub in your profile to start the daily check.'}</span>
+          {!sync && <button className="linkish" onClick={() => go('me')}>Open profile</button>}
         </div>
       )}
 
       {user.watchlist.length === 0 ? (
         <div className="empty">
+          <FoodIcon category="other" size={48} />
           <h2>Your list is empty</h2>
-          <p>Add the foods you buy regularly. Stockpot checks flyers for those items only.</p>
+          <p>Add the foods you buy regularly. Stockpot checks flyers for those foods only.</p>
           <button className="btn btn-primary" onClick={() => go('list')}><Icon name="plus" size={18} />Add foods</button>
         </div>
       ) : loading && !deals ? <Skeleton /> : (
         <>
-          {deals && (
+          {deals && view === 'list' && (
             <div className="summary">
-              <span className="big num">{onSale.length} of {rows.length} items on sale</span>
-              <span className="small">
-                {notOnSale.length > 0 ? <>Not on sale: <button onClick={() => document.getElementById('not-on-sale')?.scrollIntoView({ behavior: 'smooth' })}>{notOnSale.length} items</button></> : 'Everything on your list is on sale somewhere.'}
-              </span>
-            </div>
-          )}
-
-          {chainCounts.length > 1 && (
-            <div className="chips" role="group" aria-label="Filter by store" style={{ marginBottom: 10 }}>
-              <button className="chip" aria-pressed={chain === null} onClick={() => setChain(null)}>All stores</button>
-              {chainCounts.map(([c, n]) => (
-                <button key={c} className="chip" aria-pressed={chain === c} onClick={() => setChain(chain === c ? null : c)}>
-                  {CHAIN_BY_ID[c]?.name ?? c} <span className="count">{n}</span>
-                </button>
-              ))}
-            </div>
-          )}
-          {onSale.length > 1 && (
-            <div className="chips" role="group" aria-label="Sort" style={{ marginBottom: 16 }}>
-              {([['price', 'A to Z'], ['saving', 'Biggest saving'], ['ending', 'Ending soonest']] as const).map(([k, label]) => (
-                <button key={k} className="chip" aria-pressed={sort === k} onClick={() => setSort(k)}>{label}</button>
-              ))}
-            </div>
-          )}
-
-          {sorted.length > 0 && (
-            <div className="group">
-              {sorted.map(({ item, list }) => {
-                const best = list[0]
-                const near = nearestStore(best.chain, stores?.stores, user)
-                const note = historyNote(history[item.id], best.perLb ?? best.price, best.perLb ? '/lb' : best.unit)
-                const others = list.slice(1, 3)
-                return (
-                  <div className="deal" key={item.id}>
-                    <button className="deal-link" onClick={() => go(`deals/${item.id}`)} aria-label={`${item.name}: compare ${list.length} deals`}>
-                      <div className="deal-main">
-                        <div className="grow">
-                          <h3>{item.name}</h3>
-                          <p className="product">{best.name}</p>
-                          <p className="where">
-                            <span><strong>{CHAIN_BY_ID[best.chain]?.name ?? best.merchant}</strong>{near ? `, ${kmLabel(near.d)}` : ''}</span>
-                            {best.validTo && <span>{endsLabel(best.validTo)}</span>}
-                            {savingText(best) && <span className="save">{savingText(best)}</span>}
-                          </p>
-                          {note && <span className="note-good"><Icon name="low" size={14} />{note}</span>}
-                          {others.length > 0 && (
-                            <p className="where" style={{ marginTop: 6 }}>
-                              <span>Also {others.map(o => `${CHAIN_BY_ID[o.chain]?.name ?? o.merchant} ${o.price ? money(o.price) : ''}`).join(', ')}{list.length > 3 ? `, and ${list.length - 3} more` : ''}</span>
-                            </p>
-                          )}
-                        </div>
-                        <div>
-                          <PriceTag deal={best} />
-                          {best.was && <p className="was">{money(best.was)}</p>}
-                        </div>
-                      </div>
-                    </button>
-                  </div>
-                )
-              })}
-            </div>
-          )}
-
-          {notOnSale.length > 0 && deals && (
-            <section className="section" id="not-on-sale">
-              <h2>Not on sale this week</h2>
-              <p className="hint">Stockpot checks again tomorrow morning.</p>
-              <div className="group">
-                {notOnSale.map(({ item }) => (
-                  <div className="row" key={item.id}><span className="grow">{item.name}</span></div>
-                ))}
+              <div className="summary-main">
+                <p className="big"><span className="num">{allRows.length - notOnSale.length}</span> of <span className="num">{allRows.length}</span> foods on sale</p>
+                <p className="small">{savings >= 1 ? `Up to ${money(savings)} off regular prices` : notOnSale.length ? `${plural(notOnSale.length, 'food')} not on sale this week` : 'Everything on your list is on sale somewhere'}</p>
               </div>
-            </section>
+              <p className="checked"><Icon name="clock" size={14} />{checkedLabel(deals.scannedAt)}</p>
+            </div>
+          )}
+
+          <div className="toolbar">
+            <Segmented label="View" value={view} onChange={v => go(v === 'map' ? 'deals/map' : 'deals')} options={[
+              { value: 'list', label: <><Icon name="rows" size={16} />List</> },
+              { value: 'map', label: <><Icon name="map" size={16} />Map</> },
+            ]} />
+            <FilterButton count={activeCount} onClick={() => setFilterOpen(true)} />
+          </div>
+          {activeCount > 0 && (
+            <p className="filter-note">
+              {activeChains.length ? `${activeChains.length === 1 ? chainName(activeChains[0]) : plural(activeChains.length, 'store')} only. ` : ''}
+              {filters.sort !== 'az' ? `${SORTS.find(s => s[0] === filters.sort)![1]}.` : ''}
+              <button className="linkish" onClick={() => setFilters({ sort: 'az', chains: [] })}>Clear</button>
+            </p>
+          )}
+
+          {view === 'map' ? <DealMap rows={rows} /> : (
+            <>
+              {sorted.length === 0 && deals && (
+                <div className="empty"><h2>No deals at these stores</h2><p>Try another store, or clear the filter.</p>
+                  <button className="btn btn-secondary" onClick={() => setFilters({ ...filters, chains: [] })}>Show all stores</button></div>
+              )}
+              {filters.sort === 'store' ? <ByStore rows={sorted} /> : sorted.length > 0 && (
+                <div className="group">{sorted.map(r => <DealCard key={r.id} row={r} />)}</div>
+              )}
+
+              {notOnSale.length > 0 && deals && (
+                <section className="section" id="not-on-sale">
+                  <h2 className="sub-head">Not on sale this week <span className="count num">{notOnSale.length}</span></h2>
+                  <div className="group">
+                    {notOnSale.map(r => {
+                      const w = user.watchlist.find(x => x.id === r.id)!
+                      return (
+                        <button className="row link" key={r.id} onClick={() => go(`deals/${r.id}`)}>
+                          <FoodIcon id={r.id} size={36} />
+                          <span className="grow"><span className="title">{r.name}</span>{hasPicks(w) && <span className="meta">{picksLabel(w)}</span>}</span>
+                          <Icon name="chevron" size={18} className="chev" />
+                        </button>
+                      )
+                    })}
+                  </div>
+                </section>
+              )}
+            </>
           )}
         </>
       )}
 
-      {sheetItem && <ItemSheet itemId={sheetItem.id} onClose={() => go('deals')} />}
+      {filterOpen && <DealFilters filters={{ ...filters, chains: activeChains }} onApply={f => { setFilters(f); setFilterOpen(false) }} onClose={() => setFilterOpen(false)} />}
+      {locOpen && <LocationSheet onClose={() => setLocOpen(false)} />}
+      {itemId && <ItemSheet itemId={itemId} onClose={() => go('deals')} />}
     </div>
   )
 }
 
-const pct = (d: Deal) => (d.was && d.price ? 1 - d.price / d.was : null)
+function sortRows(rows: Row[], sort: Sort): Row[] {
+  const pct = (d: Deal) => (d.was && d.price ? 1 - d.price / d.was : -1)
+  return [...rows].sort((a, b) => {
+    const A = a.deals[0], B = b.deals[0]
+    if (sort === 'saving') return pct(B) - pct(A) || a.name.localeCompare(b.name)
+    if (sort === 'ending') return (Date.parse(A.validTo) || 9e15) - (Date.parse(B.validTo) || 9e15) || a.name.localeCompare(b.name)
+    return a.name.localeCompare(b.name)
+  })
+}
 
-function ItemSheet({ itemId, onClose }: { itemId: string; onClose: () => void }) {
-  const { user, update, dealsFor, stores, history } = useStore()
-  const w = user.watchlist.find(x => x.id === itemId)!
-  const item = itemOf(w)
-  const list = dealsFor(itemId)
-  const points = history[itemId] ?? []
-  const inPantry = user.pantry.some(p => p.id === itemId)
+function ByStore({ rows }: { rows: Row[] }) {
+  const groups = new Map<string, Row[]>()
+  for (const r of rows) { const c = r.deals[0].chain; groups.set(c, [...(groups.get(c) ?? []), r]) }
+  const ordered = [...groups.entries()].sort((a, b) => b[1].length - a[1].length)
+  return (
+    <>
+      {ordered.map(([chain, list]) => (
+        <section key={chain} className="store-group">
+          <h2 className="store-head"><StoreBadge chain={chain} size={24} />{chainName(chain)}<span className="count num">{plural(list.length, 'food')}</span></h2>
+          <div className="group">{list.map(r => <DealCard key={r.id} row={r} hideStore />)}</div>
+        </section>
+      ))}
+    </>
+  )
+}
 
-  const hide = (d: Deal) => {
-    update(u => ({ ...u, hidden: { ...u.hidden, [itemId]: [...(u.hidden?.[itemId] ?? []), d.name] } }))
-    toast({ text: 'Hidden from this item', action: { label: 'Undo', run: () => update(u => ({ ...u, hidden: { ...u.hidden, [itemId]: (u.hidden?.[itemId] ?? []).filter(n => n !== d.name) } })) } })
-  }
-  const bought = () => {
-    if (!inPantry) update(u => ({ ...u, pantry: [...u.pantry, { id: itemId, name: w.name, addedAt: new Date().toISOString() }] }))
-    toast(`${item.name} added to your pantry`)
-  }
+function DealCard({ row, hideStore }: { row: Row; hideStore?: boolean }) {
+  const best = row.deals[0]
+  const save = savingText(best)
+  const others = row.deals.length - 1
+  return (
+    <button className="deal-card" onClick={() => go(`deals/${row.id}`)}
+      aria-label={`${row.name}, ${best.priceText}${best.unit && best.unit !== 'ea' ? ' ' + best.unit : ''} at ${chainName(best.chain, best.merchant)}${others ? `, ${others} more ${others === 1 ? 'store' : 'stores'}` : ''}`}>
+      <ProductThumb src={best.image} itemId={row.id} size={60} />
+      <span className="body">
+        <span className="name">{row.name}{row.similar && <span className="similar-tag">Similar</span>}</span>
+        <span className="product">{best.name}</span>
+        <span className="meta">
+          {!hideStore && <span className="store"><StoreBadge chain={best.chain} size={16} />{chainName(best.chain, best.merchant)}</span>}
+          {save ? <span className="save">{save}</span> : best.validTo ? <span>{endsLabel(best.validTo)}</span> : null}
+        </span>
+      </span>
+      <span className="price-col">
+        <PriceTag deal={best} size="sm" />
+        {others > 0 && <span className="more num">+{others} {others === 1 ? 'store' : 'stores'}</span>}
+      </span>
+    </button>
+  )
+}
+
+function DealFilters({ filters, onApply, onClose }: { filters: Filters; onApply: (f: Filters) => void; onClose: () => void }) {
+  const { user } = useStore()
+  const [sort, setSort] = useState(filters.sort)
+  const [chains, setChains] = useState<string[]>(filters.chains)
+  const all = useDealRows([])
+  const counts = useMemo(() => {
+    const m = new Map<string, number>()
+    for (const r of all) for (const c of new Set(r.deals.map(d => d.chain))) m.set(c, (m.get(c) ?? 0) + 1)
+    return m
+  }, [all])
+  const myChains = (user.chains.length ? user.chains : Object.keys(CHAIN_BY_ID)).filter(c => CHAIN_BY_ID[c])
+    .sort((a, b) => (counts.get(b) ?? 0) - (counts.get(a) ?? 0) || chainName(a).localeCompare(chainName(b)))
+  const shown = all.filter(r => r.deals.some(d => chains.length === 0 || chains.includes(d.chain))).length
 
   return (
-    <Sheet title={item.name} onClose={onClose}>
-      <p style={{ color: 'var(--ink-3)', fontSize: 'var(--t-15)', marginBottom: 12 }}>
-        {list.length === 0 ? 'No deals this week.' : `${list.length} ${list.length === 1 ? 'deal' : 'deals'} this week, lowest price first.`}
-      </p>
-      {list.length > 0 && (
+    <Sheet title="Filter deals" onClose={onClose} footer={<>
+      <button className="btn btn-quiet" onClick={() => { setSort('az'); setChains([]) }}>Reset</button>
+      <button className="btn btn-primary grow" onClick={() => onApply({ sort, chains })}>Show {plural(shown, 'food')}</button>
+    </>}>
+      <fieldset className="fs">
+        <legend>Sort by</legend>
         <div className="group">
-          {list.map(d => {
-            const near = nearestStore(d.chain, stores?.stores, user)
-            return (
-              <div className="deal" key={d.key}>
-                <div className="deal-main">
-                  <div className="grow">
-                    <h3 style={{ fontSize: 'var(--t-15)' }}>{CHAIN_BY_ID[d.chain]?.name ?? d.merchant}</h3>
-                    <p className="product">{d.name}</p>
-                    <p className="where">
-                      {d.validTo && <span>{endsLabel(d.validTo)}</span>}
-                      {savingText(d) && <span className="save">{savingText(d)}</span>}
-                      {d.story && !savingText(d) && <span>{d.story}</span>}
-                    </p>
-                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4, marginTop: 8, marginLeft: -10 }}>
-                      {near && (
-                        <a className="btn btn-quiet btn-sm" href={directionsUrl(near.s.lat, near.s.lon, near.s.name)} target="_blank" rel="noreferrer">
-                          <Icon name="stores" size={16} />{kmLabel(near.d)} away{near.s.address ? `, ${near.s.address}` : ''}
-                        </a>
-                      )}
-                      <button className="btn btn-quiet btn-sm" onClick={() => hide(d)} style={{ color: 'var(--ink-3)' }}>
-                        <Icon name="eyeOff" size={16} />Not this product
-                      </button>
-                    </div>
-                  </div>
-                  <div>
-                    <PriceTag deal={d} size="sm" />
-                    {d.was && <p className="was">{money(d.was)}</p>}
-                  </div>
-                </div>
-              </div>
-            )
-          })}
+          {SORTS.map(([k, label, hint]) => <RadioRow key={k} name="sort" checked={sort === k} onChange={() => setSort(k)} meta={hint}>{label}</RadioRow>)}
         </div>
-      )}
-
-      {points.length >= 2 && (
-        <section className="section">
-          <h2>Recent best prices</h2>
-          <p className="hint">Lowest flyer price Stockpot found on each scan.</p>
-          <div className="group">
-            {points.slice(-6).reverse().map(p => (
-              <div className="row" key={p.d}>
-                <span className="grow">{new Date(p.d + 'T12:00').toLocaleDateString('en-CA', { month: 'short', day: 'numeric' })}<span className="meta" style={{ display: 'block' }}>{CHAIN_BY_ID[p.c]?.name}</span></span>
-                <span className="num" style={{ fontWeight: 700, paddingRight: 8 }}>{money(p.p)}{p.u && p.u !== 'ea' ? ` ${p.u}` : ''}</span>
-              </div>
-            ))}
-          </div>
-        </section>
-      )}
-
-      <div style={{ display: 'flex', gap: 8, marginTop: 24, flexWrap: 'wrap' }}>
-        <button className="btn btn-primary" onClick={bought} disabled={inPantry}><Icon name="check" size={18} />{inPantry ? 'In your pantry' : 'Bought it'}</button>
-        <button className="btn btn-secondary" onClick={() => { update(u => ({ ...u, watchlist: u.watchlist.filter(x => x.id !== itemId) })); onClose(); toast(`${item.name} removed from your list`) }}>Stop tracking</button>
-      </div>
+      </fieldset>
+      <fieldset className="fs">
+        <legend>Stores <span className="legend-hint">{chains.length ? `${chains.length} selected` : 'All stores'}</span></legend>
+        <div className="group">
+          {myChains.map(c => (
+            <CheckRow key={c} checked={chains.includes(c)} onChange={on => setChains(on ? [...chains, c] : chains.filter(x => x !== c))}
+              lead={<StoreBadge chain={c} size={26} />} meta={counts.get(c) ? plural(counts.get(c)!, 'food') : 'No deals'}>{chainName(c)}</CheckRow>
+          ))}
+        </div>
+      </fieldset>
     </Sheet>
   )
 }

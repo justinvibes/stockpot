@@ -17,7 +17,7 @@ function tokenMatches(token: string, word: string) {
 
 const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 /** Whole-word (plural-tolerant) phrase test, so "dr" never matches "dried". */
-const hasWords = (n: string, phrase: string) => new RegExp(`(^| )${esc(normalize(phrase))}(s|es)?( |$)`).test(n)
+export const hasWords = (n: string, phrase: string) => new RegExp(`(^| )${esc(normalize(phrase))}(s|es)?( |$)`).test(n)
 
 function containsPhrase(tokens: string[], phrase: string) {
   const words = phrase.split(' ').filter(Boolean)
@@ -36,7 +36,7 @@ export function matchesItem(flyerName: string, item: Pick<CatalogItem, 'queries'
 const SMALL = new Set(['a', 'an', 'and', 'or', 'of', 'with', 'for', 'in', 'on', 'the', 'to', 'per'])
 /** Flyers often shout ("FRESH ATLANTIC SALMON"). Turn shouted names into title case and leave the rest alone. */
 export function tidyName(s: string): string {
-  const t = s.replace(/\s+/g, ' ').trim()
+  const t = s.replace(/[®™©]/g, '').replace(/\s+/g, ' ').trim()
   const letters = t.replace(/[^A-Za-z]/g, '')
   const upper = letters.replace(/[^A-Z]/g, '').length
   if (letters.length < 4 || upper / letters.length < 0.7) return t

@@ -3,7 +3,9 @@ import { useStore } from '../lib/store.tsx'
 import { CHAINS, DEFAULT_CHAINS } from '../data/stores.ts'
 import { CATALOG_BY_ID } from '../data/catalog.ts'
 import { Icon } from '../components/Icon.tsx'
-import { CatalogPicker } from '../components/ui.tsx'
+import { CatalogPicker, CheckRow, StoreBadge } from '../components/ui.tsx'
+import { FoodIcon } from '../components/FoodIcon.tsx'
+import { getPrefs, setPrefs } from '../lib/prefs.ts'
 import { POSTAL_RE, formatPostal } from '../lib/util.ts'
 import type { WatchEntry } from '../data/types.ts'
 
@@ -17,6 +19,7 @@ export function Onboarding() {
   const { update } = useStore()
   const [step, setStep] = useState(0)
   const [postal, setPostal] = useState('')
+  const [name, setName] = useState(getPrefs().name)
   const [touched, setTouched] = useState(false)
   const [chains, setChains] = useState<Set<string>>(new Set(DEFAULT_CHAINS))
   const [items, setItems] = useState<Map<string, WatchEntry>>(new Map())
@@ -41,13 +44,13 @@ export function Onboarding() {
     )
   }
 
-  const finish = () => update(u => ({
+  const finish = () => { setPrefs({ name: name.trim() }); update(u => ({
     ...u,
     postalCode: formatPostal(postal),
     location: loc ?? u.location,
     chains: [...chains],
     watchlist: [...items.values()],
-  }))
+  })) }
 
   return (
     <div className="onb">
@@ -63,6 +66,12 @@ export function Onboarding() {
         <form onSubmit={e => { e.preventDefault(); setTouched(true); if (postalOk) setStep(1) }} style={{ display: 'contents' }}>
           <h1>Where do you shop?</h1>
           <p className="lead">Stockpot checks this week’s grocery flyers near you every morning, but only for the food you actually buy.</p>
+          <div className="field" style={{ marginBottom: 16 }}>
+            <label htmlFor="name">First name <span className="optional">optional</span></label>
+            <input id="name" className="input" value={name} onChange={e => setName(e.target.value)} maxLength={30} autoComplete="given-name"
+              aria-describedby="name-help" style={{ maxWidth: 260 }} />
+            <p className="help" id="name-help">For a hello on the Deals page. It stays on this device.</p>
+          </div>
           <div className="field">
             <label htmlFor="postal">Postal code</label>
             <input id="postal" className="input" value={postal} onChange={e => setPostal(formatPostal(e.target.value))} onBlur={() => setTouched(true)}
@@ -81,7 +90,7 @@ export function Onboarding() {
                     <Icon name="locate" size={18} />{locState === 'asking' ? 'Finding you…' : 'Use my location'}
                   </button>
                   <p className="help" style={{ fontSize: 'var(--t-13)', color: 'var(--ink-3)', marginTop: 6 }}>
-                    {locState === 'denied' ? 'Location is off for this site. You can turn it on later in Settings.' : 'Optional. Used only to find stores near you.'}
+                    {locState === 'denied' ? 'Location is off for this site. You can turn it on later under Me.' : 'Optional. Used only to find stores near you.'}
                   </p>
                 </>}
           </div>
@@ -93,15 +102,11 @@ export function Onboarding() {
         <>
           <h1>Pick your stores</h1>
           <p className="lead">Deals from these chains will show up. You can change this any time.</p>
-          <div className="store-pick">
-            {CHAINS.map(c => {
-              const on = chains.has(c.id)
-              return (
-                <button key={c.id} className="store-opt" aria-pressed={on} onClick={() => setChains(prev => { const n = new Set(prev); if (on) n.delete(c.id); else n.add(c.id); return n })}>
-                  <span className="box"><Icon name="check" size={16} /></span>{c.name}<span className="kind">{TIER[c.tier]}</span>
-                </button>
-              )
-            })}
+          <div className="group onb-stores">
+            {CHAINS.map(c => (
+              <CheckRow key={c.id} checked={chains.has(c.id)} lead={<StoreBadge chain={c.id} size={32} />} meta={TIER[c.tier]}
+                onChange={on => setChains(prev => { const n = new Set(prev); if (on) n.add(c.id); else n.delete(c.id); return n })}>{c.name}</CheckRow>
+            ))}
           </div>
           <div className="onb-foot">
             <button className="btn btn-secondary" onClick={() => setStep(0)}>Back</button>
@@ -117,20 +122,22 @@ export function Onboarding() {
           <h1>What do you usually buy?</h1>
           <p className="lead">Add the foods you buy regularly. Stockpot only looks for these, so you won’t see deals you don’t care about.</p>
           <p className="label">Common picks</p>
-          <div className="tray" style={{ marginBottom: 24 }}>
+          <div className="tiles pick-tiles" style={{ marginBottom: 24 }}>
             {STARTERS.map(id => {
               const it = CATALOG_BY_ID[id]
               if (!it) return null
               const on = items.has(id)
               return (
-                <button key={id} className="ing-chip" aria-pressed={on} onClick={() => toggleItem(id, it.name, !on)}>
-                  {on && <Icon name="check" size={14} />}{it.name}
+                <button key={id} className="tile" aria-pressed={on} onClick={() => toggleItem(id, it.name, !on)}>
+                  <FoodIcon id={id} size={40} />
+                  <span className="tile-name">{it.name}</span>
+                  <span className="tick" aria-hidden="true"><Icon name="check" size={12} /></span>
                 </button>
               )
             })}
           </div>
           <p className="label">Something else</p>
-          <CatalogPicker selected={new Set(items.keys())} onToggle={(it, add) => toggleItem(it.id, it.name, add, it.queries)} browse={false} />
+          <CatalogPicker selected={new Set(items.keys())} onToggle={(it, add) => toggleItem(it.id, it.name, add, it.queries)} />
           <div className="onb-foot">
             <button className="btn btn-secondary" onClick={() => setStep(1)}>Back</button>
             <button className="btn btn-primary" disabled={items.size === 0} onClick={finish}>

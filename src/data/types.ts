@@ -5,6 +5,9 @@ export interface WatchEntry {
   name?: string // custom items only
   queries?: string[] // custom items only
   addedAt: string
+  types?: string[] // only these kinds, e.g. ["Extra lean"] (labels from variants.ts)
+  brands?: string[] // only these brands, e.g. ["Quaker"]
+  similar?: boolean // when the picks above aren't on sale, still show other matches
 }
 
 export interface PantryEntry {
@@ -67,6 +70,7 @@ export interface StoresFile {
   postalCode: string
   center: { lat: number; lon: number } | null
   updatedAt: string | null
+  allChains?: boolean // every chain Stockpot knows, not only the ones picked at the time
   stores: StoreLocation[]
 }
 

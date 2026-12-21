@@ -8,6 +8,32 @@ export interface Chain {
   tier: 'discount' | 'regular' | 'specialty'
 }
 
+/** A small coloured badge stands in for each chain's logo: its initials on a colour close to its sign. */
+export const CHAIN_BADGE: Record<string, { bg: string; fg: string; text: string }> = {
+  nofrills: { bg: '#FFD400', fg: '#1A1A1A', text: 'NF' },
+  foodbasics: { bg: '#00873E', fg: '#FFFFFF', text: 'FB' },
+  freshco: { bg: '#6BB43F', fg: '#10240F', text: 'FC' },
+  walmart: { bg: '#0071CE', fg: '#FFFFFF', text: 'W' },
+  'giant-tiger': { bg: '#1E1E1E', fg: '#FDB913', text: 'GT' },
+  superstore: { bg: '#D6232A', fg: '#FFFFFF', text: 'RC' },
+  loblaws: { bg: '#F26B21', fg: '#1A1A1A', text: 'L' },
+  metro: { bg: '#B5121B', fg: '#FFFFFF', text: 'M' },
+  sobeys: { bg: '#0B6B3A', fg: '#FFFFFF', text: 'S' },
+  fortinos: { bg: '#7A1F2B', fg: '#FFFFFF', text: 'Fo' },
+  farmboy: { bg: '#F3901D', fg: '#1A1A1A', text: 'Boy' },
+  longos: { bg: '#2F6F3E', fg: '#FFFFFF', text: 'Lo' },
+  tnt: { bg: '#E60012', fg: '#FFFFFF', text: 'T&T' },
+  adonis: { bg: '#00703C', fg: '#FFFFFF', text: 'A' },
+  yig: { bg: '#E35205', fg: '#FFFFFF', text: 'YIG' },
+  valumart: { bg: '#C8102E', fg: '#FFFFFF', text: 'VM' },
+  foodland: { bg: '#D71920', fg: '#FFFFFF', text: 'FL' },
+  'wholesale-club': { bg: '#00539B', fg: '#FFFFFF', text: 'WC' },
+  'fiesta-farms': { bg: '#F7A21B', fg: '#1A1A1A', text: 'FF' },
+  hmart: { bg: '#E4002B', fg: '#FFFFFF', text: 'H' },
+  shoppers: { bg: '#CC0000', fg: '#FFFFFF', text: 'SDM' },
+  costco: { bg: '#005DAA', fg: '#FFFFFF', text: 'C' },
+}
+
 export const CHAINS: Chain[] = [
   { id: 'nofrills', name: 'No Frills', flipp: ['no frills', 'nofrills'], osm: ['No Frills'], tier: 'discount' },
   { id: 'foodbasics', name: 'Food Basics', flipp: ['food basics'], osm: ['Food Basics'], tier: 'discount' },

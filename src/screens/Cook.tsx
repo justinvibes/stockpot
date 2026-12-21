@@ -4,15 +4,52 @@ import { RECIPES, RECIPE_BY_ID } from '../data/recipes.ts'
 import { CHAIN_BY_ID } from '../data/stores.ts'
 import { fitRecipe, type RecipeFit } from '../lib/recipes.ts'
 import { Icon } from '../components/Icon.tsx'
-import { PriceTag, Sheet, toast } from '../components/ui.tsx'
+import { CheckRow, FilterButton, PriceTag, RadioRow, Segmented, Sheet, Slider, Switch, toast } from '../components/ui.tsx'
+import { FoodIcon } from '../components/FoodIcon.tsx'
+import { PantryView } from './Pantry.tsx'
 import { go, itemName, itemOf } from '../lib/util.ts'
 import type { Deal } from '../data/types.ts'
 
-const FILTERS = [
-  ['all', 'All'], ['saved', 'Saved'], ['breakfast', 'Breakfast'], ['lunch', 'Lunch'], ['dinner', 'Dinner'],
-  ['high-protein', 'High protein'], ['vegetarian', 'Vegetarian'], ['quick', 'Under 30 min'],
-] as const
-type Filter = typeof FILTERS[number][0]
+interface CookFilters {
+  sort: 'match' | 'quick' | 'protein' | 'light'
+  meal: 'any' | 'breakfast' | 'lunch' | 'dinner'
+  vegetarian: boolean
+  saved: boolean
+  maxTime: number
+  maxKcal: number
+  minProtein: number
+  maxCarbs: number
+  maxFat: number
+}
+// The top of each slider means "any".
+const LIMITS = { maxTime: [5, 60, 5], maxKcal: [200, 800, 50], minProtein: [0, 50, 5], maxCarbs: [10, 100, 10], maxFat: [10, 50, 5] } as const
+const DEFAULT_FILTERS: CookFilters = { sort: 'match', meal: 'any', vegetarian: false, saved: false, maxTime: 60, maxKcal: 800, minProtein: 0, maxCarbs: 100, maxFat: 50 }
+const SORTS: [CookFilters['sort'], string, string][] = [
+  ['match', 'Best match', 'Uses your pantry'],
+  ['quick', 'Quickest', 'Shortest first'],
+  ['protein', 'Most protein', 'Per serving'],
+  ['light', 'Fewest calories', 'Per serving'],
+]
+const FKEY = 'stockpot.cookFilters'
+const loadFilters = (): CookFilters => { try { return { ...DEFAULT_FILTERS, ...JSON.parse(localStorage.getItem(FKEY) ?? '{}') } } catch { return DEFAULT_FILTERS } }
+
+function activeFilterCount(f: CookFilters) {
+  return (f.sort !== 'match' ? 1 : 0) + (f.meal !== 'any' ? 1 : 0) + (f.vegetarian ? 1 : 0) + (f.saved ? 1 : 0)
+    + (f.maxTime < LIMITS.maxTime[1] ? 1 : 0) + (f.maxKcal < LIMITS.maxKcal[1] ? 1 : 0) + (f.minProtein > 0 ? 1 : 0)
+    + (f.maxCarbs < LIMITS.maxCarbs[1] ? 1 : 0) + (f.maxFat < LIMITS.maxFat[1] ? 1 : 0)
+}
+
+function applyFilters(fits: RecipeFit[], f: CookFilters, saved: string[]) {
+  const out = fits.filter(({ recipe: r, macros: m }) =>
+    (f.meal === 'any' || r.meal === f.meal) && (!f.vegetarian || r.tags.includes('vegetarian')) && (!f.saved || saved.includes(r.id))
+    && (f.maxTime >= LIMITS.maxTime[1] || r.minutes <= f.maxTime) && (f.maxKcal >= LIMITS.maxKcal[1] || m.kcal <= f.maxKcal)
+    && m.protein >= f.minProtein && (f.maxCarbs >= LIMITS.maxCarbs[1] || m.carbs <= f.maxCarbs) && (f.maxFat >= LIMITS.maxFat[1] || m.fat <= f.maxFat))
+  const byMatch = (a: RecipeFit, b: RecipeFit) => a.missing.length - b.missing.length || b.haveCount / b.needCount - a.haveCount / a.needCount
+  return out.sort((a, b) => f.sort === 'quick' ? a.recipe.minutes - b.recipe.minutes || byMatch(a, b)
+    : f.sort === 'protein' ? b.macros.protein - a.macros.protein
+    : f.sort === 'light' ? a.macros.kcal - b.macros.kcal
+    : byMatch(a, b))
+}
 
 /** The cheapest current deal for each missing ingredient, from the user's tracked items. */
 function useSaleLookup() {
@@ -24,88 +61,137 @@ function useSaleLookup() {
   }, [user.watchlist, dealsFor])
 }
 
-export function Cook({ recipeId }: { recipeId?: string }) {
+export function Cook({ param }: { param?: string }) {
   const { user } = useStore()
-  const [picked, setPicked] = useState<Set<string>>(new Set())
-  const [filter, setFilter] = useState<Filter>('all')
+  const tab = param === 'pantry' ? 'pantry' : 'recipes'
+  const recipeId = param && param !== 'pantry' ? param : undefined
+  const [picked, setPicked] = useState<Set<string>>(() => new Set(JSON.parse(sessionStorage.getItem('stockpot.picked') ?? '[]') as string[]))
+  const [filters, setFiltersState] = useState<CookFilters>(loadFilters)
+  const [filterOpen, setFilterOpen] = useState(false)
   const sale = useSaleLookup()
   const pantry = useMemo(() => new Set(user.pantry.map(p => p.id)), [user.pantry])
   const staples = useMemo(() => new Set(user.staples), [user.staples])
   const usedInRecipes = useMemo(() => new Set(RECIPES.flatMap(r => r.ingredients.map(i => i.id))), [])
   const trayItems = user.pantry.filter(p => usedInRecipes.has(p.id))
 
-  const fits = useMemo(() => RECIPES
-    .filter(r => [...picked].every(id => r.ingredients.some(i => i.id === id)))
-    .filter(r => {
-      if (filter === 'all') return true
-      if (filter === 'saved') return user.savedRecipes.includes(r.id)
-      if (filter === 'quick') return r.minutes <= 30
-      if (filter === 'breakfast' || filter === 'lunch' || filter === 'dinner') return r.meal === filter
-      return r.tags.includes(filter)
-    })
-    .map(r => fitRecipe(r, pantry, staples))
-    .sort((a, b) => a.missing.length - b.missing.length || b.haveCount / b.needCount - a.haveCount / a.needCount),
-  [picked, filter, pantry, staples, user.savedRecipes])
+  const setFilters = (f: CookFilters) => { setFiltersState(f); localStorage.setItem(FKEY, JSON.stringify(f)) }
+  const pick = (id: string) => setPicked(prev => {
+    const n = new Set(prev); if (n.has(id)) n.delete(id); else n.add(id)
+    sessionStorage.setItem('stockpot.picked', JSON.stringify([...n])); return n
+  })
+  const clearPicked = () => { setPicked(new Set()); sessionStorage.removeItem('stockpot.picked') }
 
+  const allFits = useMemo(() => RECIPES
+    .filter(r => [...picked].every(id => r.ingredients.some(i => i.id === id)))
+    .map(r => fitRecipe(r, pantry, staples)), [picked, pantry, staples])
+  const fits = applyFilters(allFits, filters, user.savedRecipes)
+  const active = activeFilterCount(filters)
   const ready = fits.filter(f => f.missing.length === 0)
   const close = fits.filter(f => f.missing.length > 0 && f.missing.length <= 2)
   const rest = fits.filter(f => f.missing.length > 2)
   const open = recipeId ? RECIPE_BY_ID[recipeId] : undefined
 
   return (
-    <div className="page wide">
+    <div className={`page${tab === 'recipes' ? ' wide' : ''}`}>
       <header className="ph">
-        <div>
-          <h1>Cook</h1>
-          <p className="sub">Recipes from trusted cooks, matched to what’s in your pantry.</p>
-        </div>
+        <div><h1>Cook</h1></div>
       </header>
+      <Segmented label="Cook" value={tab} onChange={v => go(v === 'pantry' ? 'cook/pantry' : 'cook')} options={[
+        { value: 'recipes', label: 'Recipes' },
+        { value: 'pantry', label: <>Pantry <span className="seg-n num">{user.pantry.length}</span></> },
+      ]} />
 
-      <section aria-labelledby="combine">
-        <div className="section-head" style={{ marginBottom: 8 }}>
-          <h2 id="combine" style={{ fontSize: 'var(--t-16)' }}>Combine ingredients</h2>
-          {picked.size > 0 && <button className="btn btn-quiet btn-sm" onClick={() => setPicked(new Set())}>Clear</button>}
-        </div>
-        {trayItems.length === 0 ? (
-          <p style={{ color: 'var(--ink-3)', fontSize: 'var(--t-15)' }}>
-            Add food to your <button className="linkish" style={{ color: 'var(--basil)' }} onClick={() => go('pantry')}>pantry</button>, then pick a few here to see what they make together.
-          </p>
-        ) : (
-          <div className="tray" role="group" aria-label="Pantry ingredients">
-            {trayItems.map(p => {
-              const on = picked.has(p.id)
-              return (
-                <button key={p.id} className="ing-chip" aria-pressed={on}
-                  onClick={() => setPicked(prev => { const n = new Set(prev); if (on) n.delete(p.id); else n.add(p.id); return n })}>
-                  {on && <Icon name="check" size={14} />}{itemOf(p).name}
-                </button>
-              )
-            })}
+      {tab === 'pantry' ? <PantryView onFindRecipes={id => { setPicked(new Set([id])); sessionStorage.setItem('stockpot.picked', JSON.stringify([id])); go('cook') }} /> : (
+        <>
+          <section className="combine" aria-labelledby="combine">
+            <div className="section-head">
+              <h2 id="combine" className="sub-head">What can I make with…</h2>
+              {picked.size > 0 && <button className="btn btn-quiet btn-sm" onClick={clearPicked}>Clear</button>}
+            </div>
+            {trayItems.length === 0 ? (
+              <p className="hint">Add food to your <button className="linkish" onClick={() => go('cook/pantry')}>pantry</button>, then pick a few here to see what they make together.</p>
+            ) : (
+              <div className="ing-scroller" role="group" aria-label="Pantry ingredients">
+                {trayItems.map(p => (
+                  <button key={p.id} className="ing-tile" aria-pressed={picked.has(p.id)} onClick={() => pick(p.id)}>
+                    <FoodIcon id={p.id} size={44} />
+                    <span>{itemOf(p).name}</span>
+                    <span className="tick" aria-hidden="true"><Icon name="check" size={12} /></span>
+                  </button>
+                ))}
+              </div>
+            )}
+          </section>
+
+          <div className="toolbar">
+            <p className="result-count"><span className="num">{fits.length}</span> {fits.length === 1 ? 'recipe' : 'recipes'}{picked.size ? ` with ${[...picked].map(id => itemOf({ id }).name.toLowerCase()).join(' and ')}` : ''}</p>
+            <FilterButton count={active} onClick={() => setFilterOpen(true)} />
           </div>
-        )}
-      </section>
 
-      <div className="chips" role="group" aria-label="Filter recipes" style={{ margin: '24px 0 4px' }}>
-        {FILTERS.map(([k, label]) => <button key={k} className="chip" aria-pressed={filter === k} onClick={() => setFilter(k)}>{label}</button>)}
-      </div>
+          {fits.length === 0 && (
+            <div className="empty">
+              <h2>No recipes match</h2>
+              <p>Try picking fewer ingredients, or loosen the filters.</p>
+              <button className="btn btn-secondary" onClick={() => { clearPicked(); setFilters(DEFAULT_FILTERS) }}>Show all recipes</button>
+            </div>
+          )}
+          {filters.sort === 'match' ? (
+            <>
+              <RecipeGroup title="Ready to cook" hint="You have everything, apart from kitchen basics." fits={ready} sale={sale} />
+              <RecipeGroup title="Almost there" hint="Missing one or two things." fits={close} sale={sale} />
+              <RecipeGroup title={ready.length + close.length ? 'Needs a shop' : 'All recipes'} hint="" fits={rest} sale={sale} />
+            </>
+          ) : <RecipeGroup title="" hint="" fits={fits} sale={sale} />}
 
-      {fits.length === 0 && (
-        <div className="empty" style={{ marginTop: 20 }}>
-          <h2>No recipes use all of those</h2>
-          <p>Try picking fewer ingredients, or a different filter.</p>
-          <button className="btn btn-secondary" onClick={() => { setPicked(new Set()); setFilter('all') }}>Show all recipes</button>
-        </div>
+          <p className="fine" style={{ marginTop: 40, maxWidth: '70ch' }}>
+            Recipes are adapted from the linked publishers. Follow the link for their full method and reader reviews. Macros are estimated per serving from ingredient weights using USDA and Health Canada nutrient data.
+          </p>
+        </>
       )}
-      <RecipeGroup title="Ready to cook" hint="You have everything, apart from staples." fits={ready} sale={sale} />
-      <RecipeGroup title="Almost there" hint="Missing one or two things." fits={close} sale={sale} />
-      <RecipeGroup title={ready.length + close.length ? 'Needs a shop' : 'All recipes'} hint="" fits={rest} sale={sale} />
 
-      <p style={{ color: 'var(--ink-3)', fontSize: 'var(--t-13)', marginTop: 40, maxWidth: '70ch' }}>
-        Recipes are adapted from the linked publishers. Follow the link for their full method and reader reviews. Macros are estimated per serving from ingredient weights using USDA and Health Canada nutrient data.
-      </p>
-
-      {open && <RecipeSheet fit={fitRecipe(open, pantry, staples)} sale={sale} onClose={() => go('cook')} />}
+      {filterOpen && <CookFilterSheet filters={filters} allFits={allFits} saved={user.savedRecipes} onApply={f => { setFilters(f); setFilterOpen(false) }} onClose={() => setFilterOpen(false)} />}
+      {open && <RecipeSheet fit={fitRecipe(open, pantry, staples)} sale={sale} onClose={() => go(tab === 'pantry' ? 'cook/pantry' : 'cook')} />}
     </div>
+  )
+}
+
+function CookFilterSheet({ filters, allFits, saved, onApply, onClose }: { filters: CookFilters; allFits: RecipeFit[]; saved: string[]; onApply: (f: CookFilters) => void; onClose: () => void }) {
+  const [f, setF] = useState(filters)
+  const set = (patch: Partial<CookFilters>) => setF(prev => ({ ...prev, ...patch }))
+  const count = applyFilters(allFits, f, saved).length
+  const any = (v: number, top: number, text: string) => v >= top ? 'Any' : text
+  return (
+    <Sheet title="Filter recipes" onClose={onClose} footer={<>
+      <button className="btn btn-quiet" onClick={() => setF(DEFAULT_FILTERS)}>Reset</button>
+      <button className="btn btn-primary grow" onClick={() => onApply(f)} disabled={count === 0}>{count ? `Show ${count} ${count === 1 ? 'recipe' : 'recipes'}` : 'No recipes match'}</button>
+    </>}>
+      <fieldset className="fs">
+        <legend>Sort by</legend>
+        <div className="group">{SORTS.map(([k, label, hint]) => <RadioRow key={k} name="rsort" checked={f.sort === k} onChange={() => set({ sort: k })} meta={hint}>{label}</RadioRow>)}</div>
+      </fieldset>
+      <fieldset className="fs">
+        <legend>Meal</legend>
+        <Segmented label="Meal" value={f.meal} onChange={v => set({ meal: v })} options={[
+          { value: 'any', label: 'Any' }, { value: 'breakfast', label: 'Breakfast' }, { value: 'lunch', label: 'Lunch' }, { value: 'dinner', label: 'Dinner' }]} />
+      </fieldset>
+      <fieldset className="fs">
+        <legend>Time and nutrition <span className="legend-hint">per serving</span></legend>
+        <div className="group sliders">
+          <Slider label="Ready in" value={f.maxTime} min={LIMITS.maxTime[0]} max={LIMITS.maxTime[1]} step={LIMITS.maxTime[2]} onChange={v => set({ maxTime: v })} format={v => any(v, LIMITS.maxTime[1], `${v} min or less`)} />
+          <Slider label="Calories" value={f.maxKcal} min={LIMITS.maxKcal[0]} max={LIMITS.maxKcal[1]} step={LIMITS.maxKcal[2]} onChange={v => set({ maxKcal: v })} format={v => any(v, LIMITS.maxKcal[1], `Up to ${v}`)} />
+          <Slider label="Protein" value={f.minProtein} min={LIMITS.minProtein[0]} max={LIMITS.minProtein[1]} step={LIMITS.minProtein[2]} onChange={v => set({ minProtein: v })} format={v => v === 0 ? 'Any' : `At least ${v} g`} />
+          <Slider label="Carbs" value={f.maxCarbs} min={LIMITS.maxCarbs[0]} max={LIMITS.maxCarbs[1]} step={LIMITS.maxCarbs[2]} onChange={v => set({ maxCarbs: v })} format={v => any(v, LIMITS.maxCarbs[1], `Up to ${v} g`)} />
+          <Slider label="Fat" value={f.maxFat} min={LIMITS.maxFat[0]} max={LIMITS.maxFat[1]} step={LIMITS.maxFat[2]} onChange={v => set({ maxFat: v })} format={v => any(v, LIMITS.maxFat[1], `Up to ${v} g`)} />
+        </div>
+      </fieldset>
+      <fieldset className="fs">
+        <legend>More</legend>
+        <div className="group">
+          <Switch checked={f.vegetarian} onChange={v => set({ vegetarian: v })} label="Vegetarian" icon={<Icon name="leaf" />} />
+          <Switch checked={f.saved} onChange={v => set({ saved: v })} label="Saved recipes only" icon={<Icon name="bookmark" />} />
+        </div>
+      </fieldset>
+    </Sheet>
   )
 }
 
@@ -113,9 +199,9 @@ function RecipeGroup({ title, hint, fits, sale }: { title: string; hint: string;
   if (!fits.length) return null
   return (
     <section className="section">
-      <h2>{title} <span style={{ color: 'var(--ink-3)', fontWeight: 500 }} className="num">{fits.length}</span></h2>
+      {title && <h2 className="sub-head">{title} <span className="count num">{fits.length}</span></h2>}
       {hint && <p className="hint">{hint}</p>}
-      <div className="recipes" style={{ marginTop: hint ? 0 : 12 }}>
+      <div className="recipes">
         {fits.map(f => <RecipeCard key={f.recipe.id} fit={f} sale={sale} />)}
       </div>
     </section>
@@ -136,23 +222,24 @@ function RecipeCard({ fit, sale }: { fit: RecipeFit; sale: Map<string, Deal> }) 
   const missingOnSale = fit.missing.filter(id => sale.has(id))
   const label = fit.missing.length === 0 ? 'You have everything'
     : `Missing ${fit.missing.slice(0, 3).map(id => itemName(id).toLowerCase()).join(', ')}${fit.missing.length > 3 ? ` and ${fit.missing.length - 3} more` : ''}`
+  const icons = [...new Set(r.ingredients.filter(i => !i.optional).map(i => i.id))].slice(0, 5)
   return (
     <button className="rcard" onClick={() => go(`cook/${r.id}`)}>
+      <div className="rcard-top">
+        <div className="rcard-icons" aria-hidden="true">{icons.map(id => <FoodIcon key={id} id={id} size={30} />)}</div>
+        <span className="time-badge"><Icon name="clock" size={14} />{r.minutes} min</span>
+      </div>
       <div>
         <h3>{r.title}</h3>
-        <p className="src">{r.source.name}{r.source.rating ? `, rated ${r.source.rating} by ${r.source.votes} cooks` : ''}</p>
-      </div>
-      <div className="facts">
-        <span><Icon name="clock" size={15} />{r.minutes} min</span>
-        <span><Icon name="people" size={15} />Serves {r.serves}</span>
+        <p className="src">{r.source.name}{r.source.rating ? `, rated ${r.source.rating} by ${r.source.votes} cooks` : ''}. Serves {r.serves}.</p>
       </div>
       <div>
         <Meter fit={fit} sale={sale} />
         <p className="meter-label">
           <span><strong className="num">{fit.haveCount} of {fit.needCount}</strong> ingredients</span>
-          {missingOnSale.length > 0 && <span style={{ color: 'var(--warn-ink)' }}>{missingOnSale.length} on sale</span>}
+          {missingOnSale.length > 0 && <span className="on-sale">{missingOnSale.length} on sale</span>}
         </p>
-        <p style={{ fontSize: 'var(--t-13)', color: 'var(--ink-3)', marginTop: 2 }} className="trunc">{label}</p>
+        <p className="fine trunc">{label}</p>
       </div>
       <Macros m={fit.macros} />
     </button>
@@ -240,7 +327,7 @@ function RecipeSheet({ fit, sale, onClose }: { fit: RecipeFit; sale: Map<string,
                 <div className="grow">
                   <div>{ing.text}</div>
                   <div className="status">
-                    {st === 'have' ? 'In your pantry' : st === 'staple' ? 'Staple' : st === 'optional' ? 'Optional' : 'You need this'}
+                    {st === 'have' ? 'In your pantry' : st === 'staple' ? 'Kitchen basic' : st === 'optional' ? 'Optional' : 'You need this'}
                     {d && <>, on sale at {CHAIN_BY_ID[d.chain]?.name}</>}
                   </div>
                 </div>
@@ -272,11 +359,11 @@ function RecipeSheet({ fit, sale, onClose }: { fit: RecipeFit; sale: Map<string,
               <p style={{ color: 'var(--ink-3)', fontSize: 'var(--t-15)' }}>Pick what’s gone so your pantry stays accurate.</p>
             </div>
             {pantryUsed.length === 0 ? <p style={{ color: 'var(--ink-3)' }}>None of these came from your pantry.</p> : (
-              <div className="tray">
-                {pantryUsed.map(id => {
-                  const on = useUp.has(id)
-                  return <button key={id} className="ing-chip" aria-pressed={on} onClick={() => setUseUp(p => { const n = new Set(p); if (on) n.delete(id); else n.add(id); return n })}>{on && <Icon name="check" size={14} />}{itemName(id)}</button>
-                })}
+              <div className="group">
+                {pantryUsed.map(id => (
+                  <CheckRow key={id} checked={useUp.has(id)} lead={<FoodIcon id={id} size={32} />}
+                    onChange={on => setUseUp(p => { const n = new Set(p); if (on) n.add(id); else n.delete(id); return n })}>{itemName(id)}</CheckRow>
+                ))}
               </div>
             )}
             <div style={{ display: 'flex', gap: 8 }}>

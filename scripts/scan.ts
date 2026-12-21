@@ -12,6 +12,7 @@
 import { readFileSync, writeFileSync, existsSync } from 'node:fs'
 import { CATALOG_BY_ID, type CatalogItem } from '../src/data/catalog.ts'
 import { matchesItem, tidyName } from '../src/data/match.ts'
+import { matchesPicks, pickQueries } from '../src/data/variants.ts'
 import { chainForMerchant, CHAINS, DEFAULT_CHAINS } from '../src/data/stores.ts'
 import type { Deal, DealsFile, HistoryFile, StoresFile, UserData, WatchEntry } from '../src/data/types.ts'
 
@@ -127,12 +128,12 @@ const compareDeals = (a: Deal, b: Deal) => {
 
 // ---- Store locations (OpenStreetMap) --------------------------------------------------------
 
-async function refreshStores(user: UserData, chains: string[]) {
+async function refreshStores(user: UserData) {
   const existing = readJson<StoresFile>('stores.json', { postalCode: '', center: null, updatedAt: null, stores: [] })
   const fresh = existing.updatedAt && Date.now() - Date.parse(existing.updatedAt) < 30 * 864e5
   const loc = user.location
   const sameSpot = existing.center && loc && Math.abs(existing.center.lat - loc.lat) + Math.abs(existing.center.lon - loc.lon) < 0.01
-  if (fresh && sameSpot && existing.stores.length) return
+  if (fresh && sameSpot && existing.stores.length && existing.allChains) return
   try {
     let lat: number, lon: number
     if (loc) ({ lat, lon } = loc)
@@ -160,11 +161,11 @@ async function refreshStores(user: UserData, chains: string[]) {
       const label = t.brand ?? t.name ?? ''
       const chain = CHAINS.find(c => c.osm.some(o => label.toLowerCase().startsWith(o.toLowerCase())))
       const la = el.lat ?? el.center?.lat, lo = el.lon ?? el.center?.lon
-      if (!chain || !chains.includes(chain.id) || la === undefined || lo === undefined) return []
+      if (!chain || la === undefined || lo === undefined) return []
       const address = [t['addr:housenumber'], t['addr:street']].filter(Boolean).join(' ')
       return [{ chain: chain.id, name: t.name ?? chain.name, lat: la, lon: lo, address }]
     })
-    writeJson('stores.json', { postalCode: user.postalCode, center: { lat, lon }, updatedAt: new Date().toISOString(), stores } satisfies StoresFile)
+    writeJson('stores.json', { postalCode: user.postalCode, center: { lat, lon }, updatedAt: new Date().toISOString(), allChains: true, stores } satisfies StoresFile)
     console.log(`Stores: ${stores.length} within 9 km`)
   } catch (e) {
     console.warn('Store lookup failed, keeping the previous list:', (e as Error).message)
@@ -181,14 +182,16 @@ async function main() {
   }
   const chains = user.chains.length ? user.chains : DEFAULT_CHAINS
   const code = postal(user.postalCode)
-  const items = user.watchlist.map(itemFor).filter((i): i is CatalogItem => !!i)
+  const entries = user.watchlist.map(w => ({ w, item: itemFor(w) })).filter((x): x is { w: WatchEntry; item: CatalogItem } => !!x.item)
   const now = Date.now()
   const out: DealsFile = { scannedAt: new Date().toISOString(), postalCode: user.postalCode, ok: true, items: {} }
   let failures = 0
 
-  for (const item of items) {
+  for (const { w, item } of entries) {
     const found = new Map<string, Deal>()
-    for (const q of item.queries.slice(0, 3)) {
+    // Searches for the person's picks ("extra lean ground beef", "quaker rice cake") go first.
+    const queries = [...new Set([...pickQueries(w, item.queries[0]), ...item.queries.slice(0, 3)])].slice(0, 5)
+    for (const q of queries) {
       try {
         const raw = await searchFlyers(code, q)
         for (const r of raw) {
@@ -207,11 +210,15 @@ async function main() {
       }
       await sleep(350)
     }
-    out.items[item.id] = [...found.values()].sort(compareDeals).slice(0, 12)
+    // Keep the cheapest of what they picked, plus a few others for "Also show similar".
+    const all = [...found.values()].sort(compareDeals)
+    const picked = all.filter(d => matchesPicks(d.name, w))
+    const others = all.filter(d => !matchesPicks(d.name, w))
+    out.items[item.id] = [...picked.slice(0, 12), ...others.slice(0, picked.length === all.length ? 0 : 8)].sort(compareDeals)
     console.log(`${item.name}: ${out.items[item.id].length} deals`)
   }
 
-  const searches = items.reduce((n, i) => n + Math.min(3, i.queries.length), 0)
+  const searches = entries.reduce((n, { w, item }) => n + Math.min(5, new Set([...pickQueries(w, item.queries[0]), ...item.queries.slice(0, 3)]).size), 0)
   if (searches > 0 && failures === searches) {
     // Total failure: keep last week's deals visible but flag them.
     const prev = readJson<DealsFile>('deals.json', out)
@@ -226,14 +233,15 @@ async function main() {
   const today = out.scannedAt!.slice(0, 10)
   const cutoff = new Date(now - 182 * 864e5).toISOString().slice(0, 10)
   for (const [id, deals] of Object.entries(out.items)) {
-    const best = deals.find(d => d.price !== null)
+    const w = entries.find(x => x.item.id === id)?.w
+    const best = deals.find(d => d.price !== null && (!w || matchesPicks(d.name, w)))
     const list = (history[id] ?? []).filter(p => p.d !== today && p.d >= cutoff)
     if (best) list.push({ d: today, p: best.perLb ?? best.price!, u: best.perLb ? '/lb' : best.unit, c: best.chain })
     history[id] = list
   }
   writeJson('history.json', history)
 
-  await refreshStores(user, chains)
+  await refreshStores(user)
 }
 
 main().catch(e => { console.error(e); process.exitCode = 1 })

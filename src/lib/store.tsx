@@ -2,7 +2,9 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import type { Deal, DealsFile, HistoryFile, StoresFile, UserData } from '../data/types.ts'
 import { EMPTY_USER } from '../data/types.ts'
 import { BUILT_REPO, loadSync, readFile, saveSync, writeFile, SyncError, type SyncConfig } from './github.ts'
-import { normalize } from '../data/match.ts'
+import { hasWords, normalize } from '../data/match.ts'
+import { CATALOG_BY_ID } from '../data/catalog.ts'
+import { hasPicks, matchesPicks } from '../data/variants.ts'
 
 const USER_KEY = 'stockpot.user'
 
@@ -25,6 +27,7 @@ interface Ctx {
   setSync: (c: SyncConfig | null) => void
   syncState: SyncState
   dealsFor: (itemId: string) => Deal[]
+  similarFor: (itemId: string) => Deal[]
   /** False while a new device checks the repo for an existing list. */
   ready: boolean
   /** Save the list to GitHub again after an error. */
@@ -164,13 +167,28 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     setSyncStatus(c ? { kind: 'saving' } : { kind: 'local' })
   }, [])
 
-  const dealsFor = useCallback((itemId: string) => {
+  // Deals for an item at the person's stores, minus products they hid. dealsFor keeps only their picks
+  // (kind and brand); similarFor gives the rest, when they asked to see similar products too.
+  const visible = useCallback((itemId: string) => {
     const hidden = new Set((user.hidden?.[itemId] ?? []).map(normalize))
-    return (deals?.items[itemId] ?? []).filter(d => user.chains.length === 0 || user.chains.includes(d.chain)).filter(d => !hidden.has(normalize(d.name)))
+    // Apply the catalog's exclusions here too, so a fix (bananas, not plantains) shows before the next scan.
+    const exclude = CATALOG_BY_ID[itemId]?.exclude ?? []
+    return (deals?.items[itemId] ?? []).filter(d => user.chains.length === 0 || user.chains.includes(d.chain))
+      .filter(d => { const n = normalize(d.name); return !hidden.has(n) && !exclude.some(x => hasWords(n, x)) })
   }, [deals, user.hidden, user.chains])
+  const dealsFor = useCallback((itemId: string) => {
+    const w = user.watchlist.find(x => x.id === itemId)
+    const all = visible(itemId)
+    return w && hasPicks(w) ? all.filter(d => matchesPicks(d.name, w)) : all
+  }, [visible, user.watchlist])
+  const similarFor = useCallback((itemId: string) => {
+    const w = user.watchlist.find(x => x.id === itemId)
+    if (!w || !hasPicks(w) || !w.similar) return []
+    return visible(itemId).filter(d => !matchesPicks(d.name, w))
+  }, [visible, user.watchlist])
 
-  const value = useMemo<Ctx>(() => ({ user, update, deals, history, stores, loading, loadError, reload, sync, setSync, syncState, dealsFor, ready, retrySync: push }),
-    [user, update, deals, history, stores, loading, loadError, reload, sync, setSync, syncState, dealsFor, ready, push])
+  const value = useMemo<Ctx>(() => ({ user, update, deals, history, stores, loading, loadError, reload, sync, setSync, syncState, dealsFor, similarFor, ready, retrySync: push }),
+    [user, update, deals, history, stores, loading, loadError, reload, sync, setSync, syncState, dealsFor, similarFor, ready, push])
   return <StoreCtx.Provider value={value}>{children}</StoreCtx.Provider>
 }
 

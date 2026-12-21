@@ -75,7 +75,24 @@ export const formatPostal = (s: string) => {
   return c.length > 3 ? `${c.slice(0, 3)} ${c.slice(3, 6)}` : c
 }
 
+const isApple = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1) || /Macintosh/.test(navigator.userAgent)
+
+/** Directions open in Apple Maps on Apple devices and Google Maps everywhere else. */
 export function directionsUrl(lat: number, lon: number, label: string) {
-  void label
+  if (isApple()) return `https://maps.apple.com/?daddr=${lat},${lon}&q=${encodeURIComponent(label)}&dirflg=d`
   return `https://www.google.com/maps/dir/?api=1&destination=${lat},${lon}`
 }
+
+/** "Good morning", "Good afternoon" or "Good evening" for the current hour. */
+export function greeting(d = new Date()): string {
+  const h = d.getHours()
+  return h < 5 ? 'Good evening' : h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening'
+}
+
+/** "Checked today at 6:02 a.m." */
+export function checkedLabel(iso: string | null): string {
+  if (!iso) return 'Not checked yet'
+  return scannedLabel(iso).replace(/^Updated/, 'Checked')
+}
+
+export const plural = (n: number, one: string, many = one + 's') => `${n} ${n === 1 ? one : many}`

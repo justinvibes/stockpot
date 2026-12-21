@@ -78,7 +78,7 @@ Lemons|lemon|juice,cake,tart,pie,iced,tea,pepper,lemonade
 Limes|lime|juice,chip,soda
 `,
   'produce-fruit': `
-Bananas|banana|bread,chip,muffin,leaf,leaves,squishy,toy,steamed,dried
+Bananas|banana|bread,chip,muffin,leaf,leaves,squishy,toy,steamed,dried,plantain
 Apples|apple|juice,sauce,pie,cider,chip,crisp,vinegar
 Oranges|orange|juice,chicken,marmalade
 Mandarins|mandarin|canned
@@ -323,7 +323,7 @@ Mixed nuts|mixed nut,cashew,peanut|butter,cup
 Walnuts|walnut
 Dark chocolate|dark chocolate
 Cookies|cookie|dough,butter
-Rice cakes|rice cake
+Rice cakes|rice cake|tteok,tteokbokki,topokki,mugwort,hansang,duteop,sliced,stick,bean powder,korean,glutinous,mochi
 `,
   drinks: `
 Coffee (ground)|coffee|creamer,mate,cake,iced,pod,k-cup
