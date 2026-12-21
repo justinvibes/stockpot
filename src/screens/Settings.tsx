@@ -8,7 +8,7 @@ import { POSTAL_RE, formatPostal, scannedLabel } from '../lib/util.ts'
 import type { UserData } from '../data/types.ts'
 
 export function Settings() {
-  const { user, update, sync, setSync, syncState, deals } = useStore()
+  const { user, update, sync, setSync, syncState, deals, retrySync } = useStore()
   const [postal, setPostal] = useState(user.postalCode)
   const [repo, setRepo] = useState(sync?.repo ?? BUILT_REPO)
   const [token, setToken] = useState('')
@@ -85,7 +85,13 @@ export function Settings() {
 
       <section className="section">
         <h2>Sync and daily scan</h2>
-        <p className="hint">{syncText}</p>
+        <p className="hint" role={syncState.kind === 'error' ? 'alert' : undefined} style={syncState.kind === 'error' ? { color: 'var(--save)' } : undefined}>{syncText}</p>
+        {sync && syncState.kind === 'error' && (
+          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 12 }}>
+            <button className="btn btn-primary btn-sm" onClick={retrySync}><Icon name="refresh" size={16} />Try again</button>
+            <a className="btn btn-secondary btn-sm" href="https://github.com/settings/personal-access-tokens" target="_blank" rel="noreferrer">Open token settings<Icon name="external" size={16} /></a>
+          </div>
+        )}
         {sync ? (
           <div className="group">
             <div className="kv">

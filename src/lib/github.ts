@@ -38,9 +38,9 @@ export class SyncError extends Error {
   constructor(message: string, status: number) { super(message); this.status = status }
 }
 
-function explain(status: number): string {
+function explain(status: number, need: 'Contents' | 'Actions' = 'Contents'): string {
   if (status === 401) return 'GitHub didn’t accept the token. It may have expired; create a new one in Settings.'
-  if (status === 403) return 'The token can’t write to this repo. Give it Contents and Actions read-and-write access.'
+  if (status === 403) return `GitHub won’t let this token ${need === 'Contents' ? 'save your list' : 'start a scan'}. In the token’s settings on GitHub, set “${need}” to “Read and write”, then tap Try again.`
   if (status === 404) return 'Repo not found. Check the name, and that the token can see it.'
   return `GitHub returned an error (${status}). Try again in a minute.`
 }
@@ -66,7 +66,7 @@ export async function writeFile(c: SyncConfig, path: string, data: unknown, sha:
 
 export async function startScan(c: SyncConfig): Promise<void> {
   const res = await api(c, `/actions/workflows/scan.yml/dispatches`, { method: 'POST', body: JSON.stringify({ ref: c.branch }) })
-  if (!res.ok) throw new SyncError(explain(res.status), res.status)
+  if (!res.ok) throw new SyncError(explain(res.status, 'Actions'), res.status)
 }
 
 export interface ScanRun { status: string; conclusion: string | null; updated_at: string; html_url: string }

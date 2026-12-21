@@ -27,6 +27,8 @@ interface Ctx {
   dealsFor: (itemId: string) => Deal[]
   /** False while a new device checks the repo for an existing list. */
   ready: boolean
+  /** Save the list to GitHub again after an error. */
+  retrySync: () => void
 }
 
 const StoreCtx = createContext<Ctx | null>(null)
@@ -167,8 +169,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     return (deals?.items[itemId] ?? []).filter(d => user.chains.length === 0 || user.chains.includes(d.chain)).filter(d => !hidden.has(normalize(d.name)))
   }, [deals, user.hidden, user.chains])
 
-  const value = useMemo<Ctx>(() => ({ user, update, deals, history, stores, loading, loadError, reload, sync, setSync, syncState, dealsFor, ready }),
-    [user, update, deals, history, stores, loading, loadError, reload, sync, setSync, syncState, dealsFor, ready])
+  const value = useMemo<Ctx>(() => ({ user, update, deals, history, stores, loading, loadError, reload, sync, setSync, syncState, dealsFor, ready, retrySync: push }),
+    [user, update, deals, history, stores, loading, loadError, reload, sync, setSync, syncState, dealsFor, ready, push])
   return <StoreCtx.Provider value={value}>{children}</StoreCtx.Provider>
 }
 
