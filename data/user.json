@@ -1,10 +1,72 @@
 {
  "version": 1,
- "postalCode": "",
- "chains": [],
- "watchlist": [],
+ "postalCode": "L3R 4L8",
+ "chains": [
+  "nofrills",
+  "foodbasics",
+  "freshco",
+  "walmart",
+  "loblaws",
+  "metro",
+  "superstore",
+  "sobeys",
+  "longos",
+  "tnt",
+  "hmart",
+  "shoppers",
+  "costco"
+ ],
+ "watchlist": [
+  {
+   "id": "chicken-breasts",
+   "addedAt": "2026-12-21T18:34:54.671Z"
+  },
+  {
+   "id": "chicken-thighs",
+   "addedAt": "2026-12-21T18:34:54.905Z"
+  },
+  {
+   "id": "ground-beef",
+   "addedAt": "2026-12-21T18:34:55.735Z"
+  },
+  {
+   "id": "greek-yogurt",
+   "addedAt": "2026-12-21T18:34:59.821Z"
+  },
+  {
+   "id": "milk",
+   "addedAt": "2026-12-21T18:35:00.006Z"
+  },
+  {
+   "id": "bananas",
+   "addedAt": "2026-12-21T18:35:04.386Z"
+  },
+  {
+   "id": "rice-cakes",
+   "addedAt": "2026-12-21T18:35:35.775Z"
+  },
+  {
+   "id": "custom-fibre-one",
+   "addedAt": "2026-12-21T18:35:48.661Z",
+   "name": "Fibre One",
+   "queries": [
+    "fibre one"
+   ]
+  }
+ ],
  "pantry": [],
- "staples": ["salt", "black-pepper", "olive-oil", "vegetable-canola-oil", "white-sugar", "all-purpose-flour"],
+ "staples": [
+  "salt",
+  "black-pepper",
+  "olive-oil",
+  "vegetable-canola-oil",
+  "white-sugar",
+  "all-purpose-flour"
+ ],
  "savedRecipes": [],
- "updatedAt": ""
+ "updatedAt": "2026-12-21T18:35:57.308Z",
+ "location": {
+  "lat": 43.825,
+  "lon": -79.312
+ }
 }
