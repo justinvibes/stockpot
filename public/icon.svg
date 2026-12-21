@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#23805a"/>
+      <stop offset="1" stop-color="#0d3f28"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.42" r="0.5">
+      <stop offset="0" stop-color="#3fa575" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#3fa575" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="enamel" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fffaf0"/>
+      <stop offset="0.55" stop-color="#f6ebd2"/>
+      <stop offset="1" stop-color="#dcc9a0"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#26443a"/>
+      <stop offset="1" stop-color="#11241c"/>
+    </linearGradient>
+    <linearGradient id="tag" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe27a"/>
+      <stop offset="1" stop-color="#ffcf2e"/>
+    </linearGradient>
+    <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7fd39a"/>
+      <stop offset="1" stop-color="#2f9a5e"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <circle cx="256" cy="230" r="230" fill="url(#glow)"/>
+
+  <g transform="translate(256 262) scale(1.1) translate(-256 -262)">
+  <!-- steam: two soft curls and one that becomes the tag's string -->
+  <g fill="none" stroke="#e9f5ee" stroke-linecap="round" opacity="0.9">
+    <path d="M196 244 C176 214 214 196 196 164 C186 146 198 128 210 120" stroke-width="13" opacity="0.55"/>
+    <path d="M318 246 C338 222 306 208 322 182" stroke-width="13" opacity="0.4"/>
+    <path d="M256 246 C232 212 282 196 258 160 C244 138 262 112 292 112 C316 112 330 124 338 136" stroke-width="13"/>
+  </g>
+
+  <!-- shelf tag swinging from the steam -->
+  <g transform="rotate(14 360 150)">
+    <path d="M338 124 L398 124 Q410 124 410 136 L410 196 Q410 208 398 208 L338 208 Q326 208 326 196 L326 160 Z" fill="#0b3322" opacity="0.25" transform="translate(4 8)"/>
+    <path d="M338 124 L398 124 Q410 124 410 136 L410 196 Q410 208 398 208 L338 208 Q326 208 326 196 L326 160 Z" fill="url(#tag)"/>
+    <path d="M326 160 L338 124 L344 124 L332 160 L332 196 Q332 204 340 206 L338 208 Q326 208 326 196 Z" fill="#e9bd12" opacity="0.7"/>
+    <circle cx="342" cy="141" r="7.5" fill="#14281f"/>
+    <path d="M368 152 v42 M382 159 c-4-5-10-7-16-6 c-8 1-11 9-6 13 c5 4 16 3 20 9 c4 7-2 14-12 14 c-6 0-12-2-15-7" fill="none" stroke="#14281f" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- shadow under the pot -->
+  <ellipse cx="256" cy="412" rx="132" ry="16" fill="#06251a" opacity="0.35"/>
+
+  <!-- handles -->
+  <rect x="104" y="286" width="58" height="28" rx="14" fill="url(#rim)"/>
+  <rect x="350" y="286" width="58" height="28" rx="14" fill="url(#rim)"/>
+
+  <!-- pot body -->
+  <path d="M146 268 H366 V346 Q366 404 308 404 H204 Q146 404 146 346 Z" fill="url(#enamel)"/>
+  <path d="M330 268 H366 V346 Q366 404 308 404 H290 Q342 392 340 340 Z" fill="#c9b282" opacity="0.45"/>
+  <path d="M168 290 V340 Q168 368 186 380" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" opacity="0.85"/>
+  <!-- painted band -->
+  <path d="M146 312 H366 V330 H146 Z" fill="#1d6a46"/>
+  <path d="M146 312 H366 V316 H146 Z" fill="#2f8a5c"/>
+
+  <!-- herbs poking out -->
+  <path d="M232 262 C214 232 222 206 248 196 C256 222 252 246 232 262 Z" fill="url(#leaf)"/>
+  <path d="M232 262 C236 236 242 218 248 198" stroke="#1d6a46" stroke-width="3" fill="none" opacity="0.6"/>
+  <path d="M276 264 C300 244 322 248 330 262 C310 274 292 274 276 264 Z" fill="#4fb97a"/>
+
+  <!-- rim -->
+  <rect x="134" y="254" width="244" height="26" rx="13" fill="url(#rim)"/>
+  <rect x="146" y="258" width="150" height="5" rx="2.5" fill="#ffffff" opacity="0.18"/>
+  </g>
+</svg>
