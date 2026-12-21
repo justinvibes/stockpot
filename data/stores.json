@@ -1,0 +1,304 @@
+{
+ "postalCode": "L3R 4L8",
+ "center": {
+  "lat": 43.825,
+  "lon": -79.312
+ },
+ "updatedAt": "2026-12-21T18:52:16.435Z",
+ "stores": [
+  {
+   "chain": "nofrills",
+   "name": "No Frills",
+   "lat": 43.7944656,
+   "lon": -79.3544452,
+   "address": ""
+  },
+  {
+   "chain": "longos",
+   "name": "Longo's",
+   "lat": 43.7544858,
+   "lon": -79.3568496,
+   "address": "808 York Mills Road"
+  },
+  {
+   "chain": "longos",
+   "name": "Longo's",
+   "lat": 43.8137836,
+   "lon": -79.3989573,
+   "address": "7355 Bayview Avenue"
+  },
+  {
+   "chain": "metro",
+   "name": "Metro",
+   "lat": 43.7708926,
+   "lon": -79.2822142,
+   "address": ""
+  },
+  {
+   "chain": "freshco",
+   "name": "FreshCo",
+   "lat": 43.7527128,
+   "lon": -79.2635392,
+   "address": "2650 Lawrence Avenue East"
+  },
+  {
+   "chain": "loblaws",
+   "name": "Loblaws",
+   "lat": 43.7687732,
+   "lon": -79.3872517,
+   "address": "2877 Bayview Avenue"
+  },
+  {
+   "chain": "nofrills",
+   "name": "No Frills",
+   "lat": 43.8723563,
+   "lon": -79.2661301,
+   "address": ""
+  },
+  {
+   "chain": "foodbasics",
+   "name": "Food Basics",
+   "lat": 43.8235031,
+   "lon": -79.4240994,
+   "address": ""
+  },
+  {
+   "chain": "foodbasics",
+   "name": "Food Basics",
+   "lat": 43.7460309,
+   "lon": -79.2879377,
+   "address": ""
+  },
+  {
+   "chain": "foodbasics",
+   "name": "Food Basics",
+   "lat": 43.7761811,
+   "lon": -79.3248523,
+   "address": ""
+  },
+  {
+   "chain": "tnt",
+   "name": "大統華 T&T Supermarket",
+   "lat": 43.8220321,
+   "lon": -79.3263892,
+   "address": "7070 Warden Avenue"
+  },
+  {
+   "chain": "loblaws",
+   "name": "Loblaws Your Independent Grocer",
+   "lat": 43.7908435,
+   "lon": -79.3919898,
+   "address": "3259 Bayview Avenue"
+  },
+  {
+   "chain": "tnt",
+   "name": "大統華 T&T Supermarket",
+   "lat": 43.8690033,
+   "lon": -79.3603219,
+   "address": "9255 Woodbine Avenue"
+  },
+  {
+   "chain": "tnt",
+   "name": "大統華 T&T Supermarket",
+   "lat": 43.8572775,
+   "lon": -79.303517,
+   "address": "8339 Kennedy Road"
+  },
+  {
+   "chain": "nofrills",
+   "name": "No Frills",
+   "lat": 43.8583353,
+   "lon": -79.3335982,
+   "address": "8601 Warden Avenue"
+  },
+  {
+   "chain": "longos",
+   "name": "Longo's",
+   "lat": 43.8496309,
+   "lon": -79.3551471,
+   "address": "3085 Highway 7"
+  },
+  {
+   "chain": "foodbasics",
+   "name": "Food Basics",
+   "lat": 43.8210226,
+   "lon": -79.3986858,
+   "address": ""
+  },
+  {
+   "chain": "foodbasics",
+   "name": "Food Basics",
+   "lat": 43.7924324,
+   "lon": -79.2404418,
+   "address": ""
+  },
+  {
+   "chain": "tnt",
+   "name": "大統華 T&T Supermarket",
+   "lat": 43.776859,
+   "lon": -79.3458512,
+   "address": "1800 Sheppard Avenue East"
+  },
+  {
+   "chain": "metro",
+   "name": "Metro",
+   "lat": 43.7975614,
+   "lon": -79.3179792,
+   "address": ""
+  },
+  {
+   "chain": "tnt",
+   "name": "大統華 T&T Supermarket",
+   "lat": 43.7771388,
+   "lon": -79.3463819,
+   "address": ""
+  },
+  {
+   "chain": "walmart",
+   "name": "Walmart Supercentre",
+   "lat": 43.8420247,
+   "lon": -79.4160126,
+   "address": "255 Silver Linden Drive"
+  },
+  {
+   "chain": "loblaws",
+   "name": "Loblaws",
+   "lat": 43.8431329,
+   "lon": -79.4108719,
+   "address": ""
+  },
+  {
+   "chain": "freshco",
+   "name": "FreshCo",
+   "lat": 43.774013,
+   "lon": -79.2513095,
+   "address": "McCowan Road"
+  },
+  {
+   "chain": "loblaws",
+   "name": "Loblaws",
+   "lat": 43.8743322,
+   "lon": -79.2847694,
+   "address": "200 Bullock Drive"
+  },
+  {
+   "chain": "freshco",
+   "name": "FreshCo",
+   "lat": 43.8925677,
+   "lon": -79.2930829,
+   "address": "9580 McCowan Road"
+  },
+  {
+   "chain": "nofrills",
+   "name": "No Frills",
+   "lat": 43.838712,
+   "lon": -79.2504655,
+   "address": ""
+  },
+  {
+   "chain": "longos",
+   "name": "Longo's",
+   "lat": 43.868428,
+   "lon": -79.2297565,
+   "address": "98 Copper Creek Drive"
+  },
+  {
+   "chain": "nofrills",
+   "name": "No Frills",
+   "lat": 43.8956235,
+   "lon": -79.263906,
+   "address": "9305 Markham Road"
+  },
+  {
+   "chain": "nofrills",
+   "name": "No Frills",
+   "lat": 43.783167,
+   "lon": -79.2932105,
+   "address": ""
+  },
+  {
+   "chain": "walmart",
+   "name": "Walmart Supercentre",
+   "lat": 43.8333789,
+   "lon": -79.255405,
+   "address": "5995 Steeles Avenue East"
+  },
+  {
+   "chain": "nofrills",
+   "name": "No Frills",
+   "lat": 43.823829,
+   "lon": -79.2989355,
+   "address": ""
+  },
+  {
+   "chain": "superstore",
+   "name": "Real Canadian Superstore",
+   "lat": 43.7780155,
+   "lon": -79.263211,
+   "address": "1755 Brimley Road"
+  },
+  {
+   "chain": "foodbasics",
+   "name": "Food Basics",
+   "lat": 43.7603719,
+   "lon": -79.3258055,
+   "address": "1277 York Mills Road"
+  },
+  {
+   "chain": "metro",
+   "name": "Metro",
+   "lat": 43.7565106,
+   "lon": -79.3135245,
+   "address": "15 Ellesmere Road"
+  },
+  {
+   "chain": "foodbasics",
+   "name": "Food Basics",
+   "lat": 43.8133985,
+   "lon": -79.357188,
+   "address": "2900 Steeles Avenue East"
+  },
+  {
+   "chain": "walmart",
+   "name": "Walmart Supercentre",
+   "lat": 43.8676161,
+   "lon": -79.2908257,
+   "address": ""
+  },
+  {
+   "chain": "foodbasics",
+   "name": "Food Basics",
+   "lat": 43.8100973,
+   "lon": -79.2703349,
+   "address": ""
+  },
+  {
+   "chain": "walmart",
+   "name": "Walmart Supercentre",
+   "lat": 43.7771968,
+   "lon": -79.2585185,
+   "address": "300 Borough Drive"
+  },
+  {
+   "chain": "nofrills",
+   "name": "No Frills",
+   "lat": 43.8083407,
+   "lon": -79.2235787,
+   "address": "360 McLevin Avenue"
+  },
+  {
+   "chain": "freshco",
+   "name": "FreshCo",
+   "lat": 43.7720528,
+   "lon": -79.3458384,
+   "address": ""
+  },
+  {
+   "chain": "metro",
+   "name": "Metro",
+   "lat": 43.7974605,
+   "lon": -79.3179205,
+   "address": ""
+  }
+ ]
+}
