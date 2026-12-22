@@ -4,7 +4,8 @@
   "lat": 43.825,
   "lon": -79.312
  },
- "updatedAt": "2026-12-21T18:52:16.435Z",
+ "updatedAt": "2026-12-22T11:23:05.187Z",
+ "allChains": true,
  "stores": [
   {
    "chain": "nofrills",
@@ -47,6 +48,13 @@
    "lat": 43.7687732,
    "lon": -79.3872517,
    "address": "2877 Bayview Avenue"
+  },
+  {
+   "chain": "yig",
+   "name": "Your Independent Grocer",
+   "lat": 43.7461366,
+   "lon": -79.3245982,
+   "address": "83 Underhill Drive"
   },
   {
    "chain": "nofrills",
