@@ -1,5 +1,5 @@
 {
- "scannedAt": "2026-12-22T11:22:18.340Z",
+ "scannedAt": "2026-12-23T11:22:44.278Z",
  "postalCode": "L3R 4L8",
  "ok": true,
  "items": {
@@ -53,6 +53,38 @@
     "image": "https://f.wishabi.net/page_items/443623131/1797035639/extra_large.jpg"
    },
    {
+    "key": "1062470311",
+    "item": "chicken-breasts",
+    "name": "Maple Leaf Prime Boneless, Skinless Chicken Breast, 3'S",
+    "chain": "superstore",
+    "merchant": "Real Canadian Superstore",
+    "price": 14,
+    "priceText": "$14.00",
+    "unit": "",
+    "perLb": null,
+    "was": null,
+    "story": "",
+    "validFrom": "2026-12-24T05:00:00+00:00",
+    "validTo": "2026-12-31T04:59:59+00:00",
+    "image": "https://flipp-image-retrieval.flipp.com/api/aHR0cDovL2Yud2lzaGFiaS5uZXQvcGFnZV9wZGZfaW1hZ2VzLzI0NzA2NzQzLzc4NDE4OTkwLWZiMWYtMTFmMS04MDM1LTc2NzUwMWQ4MzU4My94X2xhcmdl?Policy=eyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly9mbGlwcC1pbWFnZS1yZXRyaWV2YWwuZmxpcHAuY29tL2FwaS9hSFIwY0RvdkwyWXVkMmx6YUdGaWFTNXVaWFF2Y0dGblpWOXdaR1pmYVcxaFoyVnpMekkwTnpBMk56UXpMemM0TkRFNE9Ua3dMV1ppTVdZdE1URm1NUzA0TURNMUxUYzJOelV3TVdRNE16VTRNeTk0WDJ4aGNtZGw~KiIsIkNvbmRpdGlvbiI6eyJEYXRlTGVzc1RoYW4iOnsiQVdTOkVwb2NoVGltZSI6MTc5ODYwNzEwM319fV19&Signature=qRg-ZIjtb8X~H-270Ktrt7HZi5UyNt4d~Tvu6T5NU3Ra3PHOjNQBfw-hm2uQpmqM27uLgx~rPk1hijbDXP4t1xv0SoAfNtIc4d7KXTnS4opLX1HDe526rSsyEFUlKNf3wt-3fIVnRoi-XWrNWKxlKZYFHwptb1-NslV3spAGcbB7CA1vt92pjxvp9MtzvhD9-A1ENhlwdYhvEJG3UYGwd5XMFZcwuW4Vw14AsLLArZc82WCD7cYStanrl5P8PMEubBVjwK2GYkqLHEfCaXxYwUfzbNf7lpI9YsucLlzerbj~NX86lb~P0uAk1dX3P2Gs25FGPnW~Vn2k3ICcy75PGw__&Key-Pair-Id=KDIF3067XOLU0&transforms=resizep:400:400"
+   },
+   {
+    "key": "1062470630",
+    "item": "chicken-breasts",
+    "name": "Sufra Halal Chicken Breast, Up to 1.505 Kg",
+    "chain": "superstore",
+    "merchant": "Real Canadian Superstore",
+    "price": 30,
+    "priceText": "$30.00",
+    "unit": "",
+    "perLb": null,
+    "was": null,
+    "story": "",
+    "validFrom": "2026-12-24T05:00:00+00:00",
+    "validTo": "2026-12-31T04:59:59+00:00",
+    "image": "https://f.wishabi.net/page_items/444241239/1797646269/extra_large.jpg"
+   },
+   {
     "key": "1062428145",
     "item": "chicken-breasts",
     "name": "Kirkland Signature frozen chicken breasts",
@@ -66,7 +98,7 @@
     "story": "",
     "validFrom": "2026-12-21T05:00:00+00:00",
     "validTo": "2027-01-04T04:59:59+00:00",
-    "image": "https://flipp-image-retrieval.flipp.com/api/aHR0cDovL2Yud2lzaGFiaS5uZXQvcGFnZV9wZGZfaW1hZ2VzLzI0NzA2MjExLzA5ODA4ODA4LWZiMTUtMTFmMS05YTJmLTRhODAzNzAwMWNjNS94X2xhcmdl?Policy=eyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly9mbGlwcC1pbWFnZS1yZXRyaWV2YWwuZmxpcHAuY29tL2FwaS9hSFIwY0RvdkwyWXVkMmx6YUdGaWFTNXVaWFF2Y0dGblpWOXdaR1pmYVcxaFoyVnpMekkwTnpBMk1qRXhMekE1T0RBNE9EQTRMV1ppTVRVdE1URm1NUzA1WVRKbUxUUmhPREF6TnpBd01XTmpOUzk0WDJ4aGNtZGw~KiIsIkNvbmRpdGlvbiI6eyJEYXRlTGVzc1RoYW4iOnsiQVdTOkVwb2NoVGltZSI6MTc5ODU0MjIxOH19fV19&Signature=q1IbA6lGKVkY8WzQeb8A-ZvWrFEQI1xYMtV4E1-~v0nMU7vEY-pNXZl-zGPMcSmQr9f8MdYjxsEtxWLf64Yk4lrdDR8np8krTgFb9uldbhYrext2D4AwjWoPyH83QvqHVOTyGUyMQk-jBYb0W0Ee~q7C0aL4GW0L-rljUEFhvKncgUdQwXJDnW1uIeomTsoG88SIL~nsGh33sIzPdO-eGO2eDF~xPBdI6a5dV5gQ2nXkCHpe3~~D7XGwaXqTrThBoMkRRc6tMr4TLjNMstit43MbqFQXmgdXv5cq-zG0hjaekFnce7uI4S4VBzFuRvEGwV4-cGjFrfLwMVC4u1EdzA__&Key-Pair-Id=KDIF3067XOLU0&transforms=resizep:400:400"
+    "image": "https://flipp-image-retrieval.flipp.com/api/aHR0cDovL2Yud2lzaGFiaS5uZXQvcGFnZV9wZGZfaW1hZ2VzLzI0NzA2MjExLzA5ODA4ODA4LWZiMTUtMTFmMS05YTJmLTRhODAzNzAwMWNjNS94X2xhcmdl?Policy=eyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly9mbGlwcC1pbWFnZS1yZXRyaWV2YWwuZmxpcHAuY29tL2FwaS9hSFIwY0RvdkwyWXVkMmx6YUdGaWFTNXVaWFF2Y0dGblpWOXdaR1pmYVcxaFoyVnpMekkwTnpBMk1qRXhMekE1T0RBNE9EQTRMV1ppTVRVdE1URm1NUzA1WVRKbUxUUmhPREF6TnpBd01XTmpOUzk0WDJ4aGNtZGw~KiIsIkNvbmRpdGlvbiI6eyJEYXRlTGVzc1RoYW4iOnsiQVdTOkVwb2NoVGltZSI6MTc5ODYyMzIxM319fV19&Signature=dLh6LI30k5QOCvrpqb2VODBLxjv2qgQo6byMiqrtsSOZUP2jS1w0VjtVCE6kBNy4PH0FG3TyN3qBOYvGHl6-MmV5cRSV2CZEduJOIQ4DIqSj69kVf1fN3ddG4CiIx5SYCFhfeXsgDwPzjPGj5P1y8KpP69ZmRBklhu274Ghc4ldzTekwVIS6fzFS6DB4jIHwEqnyEVzrLxwFP2Mu3a0ndb4a5tsoDmzjYuFTYnMVTZzm2WD7rVbVHP0gXobcln9XebTEju-hAPbtty~h4D0Set21AEQP8vz1GTxnLCPyWPWg75Pm-aQfSl6sAmsSFL3gttCBkaysRYGRnI-z8N1AtQ__&Key-Pair-Id=KDIF3067XOLU0&transforms=resizep:400:400"
    }
   ],
   "chicken-thighs": [
@@ -100,7 +132,7 @@
     "story": "MEMBERS SAVE $7 PER PACK",
     "validFrom": "2026-12-17T05:00:00+00:00",
     "validTo": "2026-12-25T04:59:59+00:00",
-    "image": "https://flipp-image-retrieval.flipp.com/api/aHR0cDovL2Yud2lzaGFiaS5uZXQvcGFnZV9wZGZfaW1hZ2VzLzI0NjgwNTYwLzM0MmI0MmYwLWY3ZDItMTFmMS1hOWYzLTE2MGQ3YzEzNTE1OC94X2xhcmdl?Policy=eyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly9mbGlwcC1pbWFnZS1yZXRyaWV2YWwuZmxpcHAuY29tL2FwaS9hSFIwY0RvdkwyWXVkMmx6YUdGaWFTNXVaWFF2Y0dGblpWOXdaR1pmYVcxaFoyVnpMekkwTmpnd05UWXdMek0wTW1JME1tWXdMV1kzWkRJdE1URm1NUzFoT1dZekxURTJNR1EzWXpFek5URTFPQzk0WDJ4aGNtZGw~KiIsIkNvbmRpdGlvbiI6eyJEYXRlTGVzc1RoYW4iOnsiQVdTOkVwb2NoVGltZSI6MTc5ODUzNjgyN319fV19&Signature=IWFDzAzM98WDh4MUdw3ME4fnLkXA3IhmX4GcKmvH1LIJDmDqFnBeDW6CbxhKSFtacKtXDEO39c4yR-PvXeO45hPperWMYM1jrvJJZyh9zhmAG05W4RUcp0hsjEmi9D9RzNIp8027uJIzOWgMp5rzOyye7uyrTyRUhaiqcmBHN24bOtmmVmjAGhbk1S1kNAA2mKaGrJKpK6DCO2G0nwg136nQgOtowKzXXvM0zZdk7ZqRuszyF2HxhZ1jmxXkHh7qwQ2mZIDeSWzrE-i5LP3O0nBtL19YDwa9VL17p810s2xD415inSZ8Uq6gAGkgHm4By~IiJLic2wfIGnul2M4abA__&Key-Pair-Id=KDIF3067XOLU0&transforms=resizep:400:400"
+    "image": "https://flipp-image-retrieval.flipp.com/api/aHR0cDovL2Yud2lzaGFiaS5uZXQvcGFnZV9wZGZfaW1hZ2VzLzI0NjgwNTYwLzM0MmI0MmYwLWY3ZDItMTFmMS1hOWYzLTE2MGQ3YzEzNTE1OC94X2xhcmdl?Policy=eyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly9mbGlwcC1pbWFnZS1yZXRyaWV2YWwuZmxpcHAuY29tL2FwaS9hSFIwY0RvdkwyWXVkMmx6YUdGaWFTNXVaWFF2Y0dGblpWOXdaR1pmYVcxaFoyVnpMekkwTmpnd05UWXdMek0wTW1JME1tWXdMV1kzWkRJdE1URm1NUzFoT1dZekxURTJNR1EzWXpFek5URTFPQzk0WDJ4aGNtZGw~KiIsIkNvbmRpdGlvbiI6eyJEYXRlTGVzc1RoYW4iOnsiQVdTOkVwb2NoVGltZSI6MTc5ODYyMTQ0OH19fV19&Signature=iy4GONiPaOCwI6vdhyyDwTtWWCZojQly7jLv9h2MoTd8-lKZWD4hJ5yalUyGGLE8WoQaKcLbF~sIbS6oGkj6WzWyqT53IOUYuX5lRkIe9OdK5FpTwQixnRxDLk7bUTdRkS0nwfb-Q39o37lIWlSL~ynLHEh5LTlea~cHcPdNLNFMx5U-vaQrfo3Kv0uLO5OD~8iIDQqg0bl2ljiFveik5kG88gddhhEb~1zJ6B4YBsSyHbnXMJMnhfNjMGTIBHv48vONuN5y33t9uLBMJS4TgVC6juOKVr~yvWFlSy2mETS1~L~v~HQ7D8gTBwXqVZ7mayQ6p1Paa12BzoeDzfzkiQ__&Key-Pair-Id=KDIF3067XOLU0&transforms=resizep:400:400"
    },
    {
     "key": "1060984361",
@@ -134,23 +166,7 @@
     "story": "",
     "validFrom": "2026-12-17T05:00:00+00:00",
     "validTo": "2026-12-26T04:59:59+00:00",
-    "image": "https://flipp-image-retrieval.flipp.com/api/aHR0cDovL2Yud2lzaGFiaS5uZXQvcGFnZV9wZGZfaW1hZ2VzLzI0NjQxNjE0L2Q3M2I5OWEyLWYyODktMTFmMS04ZDJkLTg2ZTIxYWYyNTk5ZC94X2xhcmdl?Policy=eyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly9mbGlwcC1pbWFnZS1yZXRyaWV2YWwuZmxpcHAuY29tL2FwaS9hSFIwY0RvdkwyWXVkMmx6YUdGaWFTNXVaWFF2Y0dGblpWOXdaR1pmYVcxaFoyVnpMekkwTmpReE5qRTBMMlEzTTJJNU9XRXlMV1l5T0RrdE1URm1NUzA0WkRKa0xUZzJaVEl4WVdZeU5UazVaQzk0WDJ4aGNtZGw~KiIsIkNvbmRpdGlvbiI6eyJEYXRlTGVzc1RoYW4iOnsiQVdTOkVwb2NoVGltZSI6MTc5ODQ3MTU0NH19fV19&Signature=YLCr4n4d7Mf9OF~KS652~dGi4X2LXSf7vmtVmz4qMDURvG1ghVVO97zs8oTUo0tahjTLETwh6f04My~cLLs96z~tm6z88yvTSAkdTcj4LtDP9QuijX4nQ71PI5VkMFTHOdcOJyVA06~7HtB312GeIy9G7QgFId5Q5-ySdJzgJteDdJwA61k5DkHirpTp8QJCtxMe3j32ZO0~lalv5lPHL4q9qfCONaGJKuwTX3dbpWjbS7rZxC9gQMfdQXn9Pi34D2g3C4DbJ8PdXeLeHl76ppd7foPDowhFQJ3jt7A49bHEgyXJhKpc6gI68eyq31tY7bh6syCVzJpDDs3EgVBP1g__&Key-Pair-Id=KDIF3067XOLU0&transforms=resizep:400:400"
-   },
-   {
-    "key": "1061721037",
-    "item": "ground-beef",
-    "name": "Medium Grass Fed Ground Beef",
-    "chain": "shoppers",
-    "merchant": "Shoppers Drug Mart",
-    "price": 7.5,
-    "priceText": "$7.50",
-    "unit": "ea",
-    "perLb": null,
-    "was": null,
-    "story": "",
-    "validFrom": "2026-12-19T05:00:00+00:00",
-    "validTo": "2026-12-23T04:59:59+00:00",
-    "image": "https://f.wishabi.net/page_items/443879201/1797379328/extra_large.jpg"
+    "image": "https://flipp-image-retrieval.flipp.com/api/aHR0cDovL2Yud2lzaGFiaS5uZXQvcGFnZV9wZGZfaW1hZ2VzLzI0NjQxNjE0L2Q3M2I5OWEyLWYyODktMTFmMS04ZDJkLTg2ZTIxYWYyNTk5ZC94X2xhcmdl?Policy=eyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly9mbGlwcC1pbWFnZS1yZXRyaWV2YWwuZmxpcHAuY29tL2FwaS9hSFIwY0RvdkwyWXVkMmx6YUdGaWFTNXVaWFF2Y0dGblpWOXdaR1pmYVcxaFoyVnpMekkwTmpReE5qRTBMMlEzTTJJNU9XRXlMV1l5T0RrdE1URm1NUzA0WkRKa0xUZzJaVEl4WVdZeU5UazVaQzk0WDJ4aGNtZGw~KiIsIkNvbmRpdGlvbiI6eyJEYXRlTGVzc1RoYW4iOnsiQVdTOkVwb2NoVGltZSI6MTc5ODYyODY5OX19fV19&Signature=Vqy8eDTVxDUOiIntHZUjv5m9G9XrGZbb0J1W2BuEq4RuaVQxct77GEw3Agt9Tx3pEEDHfsXjp96pK29YJdmESqnjzGI6MuFbvU1COUhL3CwuyIttZHqDiQNU8t6b2khqxwRq-RTttdFb5j6GrUnScM8tjQ1-yUS1tXR97pef0ll8zy0j5oO8pyID9wsB5QuzfZhW57pojISzNuqBElqdh~GO-f9BXYZLAYu5YcxvDr6bT--DTlLbuLJUDdW09xCNX7CM~8rFAcLkxQZUmJpJGRzyrsja07e-55zSvok-90nNCa~X49objphmPKT1oWM0jivX~ET0p8H5MJLgc799sg__&Key-Pair-Id=KDIF3067XOLU0&transforms=resizep:400:400"
    },
    {
     "key": "1061251221",
@@ -167,6 +183,38 @@
     "validFrom": "2026-12-17T05:00:00+00:00",
     "validTo": "2026-12-26T04:59:59+00:00",
     "image": "https://f.wishabi.net/page_items/443675840/1797215275/extra_large.jpg"
+   },
+   {
+    "key": "1062494207",
+    "item": "ground-beef",
+    "name": "Grass-Fed Medium Ground Beef, 450 G",
+    "chain": "loblaws",
+    "merchant": "Loblaws",
+    "price": 8.5,
+    "priceText": "$8.50",
+    "unit": "",
+    "perLb": null,
+    "was": null,
+    "story": "",
+    "validFrom": "2026-12-26T05:00:00+00:00",
+    "validTo": "2026-12-30T04:59:59+00:00",
+    "image": "https://f.wishabi.net/page_items/444236845/1797651149/extra_large.jpg"
+   },
+   {
+    "key": "1062451711",
+    "item": "ground-beef",
+    "name": "Lean Ground Beef, 2X450 G",
+    "chain": "nofrills",
+    "merchant": "No Frills",
+    "price": 8.88,
+    "priceText": "$8.88",
+    "unit": "",
+    "perLb": null,
+    "was": 10.88,
+    "story": "Member Price $2",
+    "validFrom": "2026-12-24T05:00:00+00:00",
+    "validTo": "2026-12-31T04:59:59+00:00",
+    "image": "https://f.wishabi.net/page_items/444211120/1797641076/extra_large.jpg"
    },
    {
     "key": "1061451835",
@@ -214,7 +262,7 @@
     "story": "",
     "validFrom": "2026-12-17T05:00:00+00:00",
     "validTo": "2027-01-14T04:59:59+00:00",
-    "image": "https://flipp-image-retrieval.flipp.com/api/aHR0cDovL2Yud2lzaGFiaS5uZXQvcGFnZV9pdGVtcy80NDM2NjMyNTYvMTc5NzIwNzUxNi9leHRyYV9sYXJnZS5qcGc?Policy=eyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly9mbGlwcC1pbWFnZS1yZXRyaWV2YWwuZmxpcHAuY29tL2FwaS9hSFIwY0RvdkwyWXVkMmx6YUdGaWFTNXVaWFF2Y0dGblpWOXBkR1Z0Y3k4ME5ETTJOak15TlRZdk1UYzVOekl3TnpVeE5pOWxlSFJ5WVY5c1lYSm5aUzVxY0djPyoiLCJDb25kaXRpb24iOnsiRGF0ZUxlc3NUaGFuIjp7IkFXUzpFcG9jaFRpbWUiOjE3OTg1NDA5MDd9fX1dfQ__&Signature=SPQS9P7tNwDpGkFJT9cobtUlszjGenblZNLHHwxuhjln-PYbIaSkFxZANiC79TKuPdeXtKmXcjezv4Ra6FnWnqtFNLJftqHE4tXOObM-99mycWvZYz3L-DLNHqV4I5YVxikTDm1F3xzkaCa6XFmHqDAI6vlt07Ypaf7kjqaQRCXmkerx016dDwtZcsRjwcfynxNWeNjinmHoY6oMhwdKnXJ746Y-ZX~ItvjXLS9UVZri~OMisfxV~Zf4ZgzO28EbzDlp3P7O4hMYiS-FOdTu411MwvPflRIJNOJ7VaOXvR~yHZhYAkEbvdqkQ425xji7FzplvJTfR92zsHSbHsAlGw__&Key-Pair-Id=KDIF3067XOLU0&transforms=resizep:400:400"
+    "image": "https://flipp-image-retrieval.flipp.com/api/aHR0cDovL2Yud2lzaGFiaS5uZXQvcGFnZV9pdGVtcy80NDM2NjMyNTYvMTc5NzIwNzUxNi9leHRyYV9sYXJnZS5qcGc?Policy=eyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly9mbGlwcC1pbWFnZS1yZXRyaWV2YWwuZmxpcHAuY29tL2FwaS9hSFIwY0RvdkwyWXVkMmx6YUdGaWFTNXVaWFF2Y0dGblpWOXBkR1Z0Y3k4ME5ETTJOak15TlRZdk1UYzVOekl3TnpVeE5pOWxlSFJ5WVY5c1lYSm5aUzVxY0djPyoiLCJDb25kaXRpb24iOnsiRGF0ZUxlc3NUaGFuIjp7IkFXUzpFcG9jaFRpbWUiOjE3OTg2MjY5MTR9fX1dfQ__&Signature=hMNXjua-qxSS9gB9EUBbofMmjdRzrjbM2mxBMWZXeH~pKZqN1d1klCqi2CfrD5~6oa7M2XYr8-EZLeWDz~9~WM0Ke87N4QwBocXfdRGjHqfqkbHf5hX936fliUHlgapcSMjjlT0tAYP78sOH4c6OnFbX4rJwek4N4WjxRanedBKKOt1G3aidHgF9~zvNdAeihxF1VUwKJWQgykvj-0-HcwS5qoOVJLsTkL9ZzKSGIhWo0SrYy1zsxAgrVf4aqBXWekan~JbpLDdZWTNV9M6dX2a0xsFBgyjPLZZeeakhsWnc3atXbkYHddMAcDn7KroLwFEH59yfewkJ0Jt-qwk9wQ__&Key-Pair-Id=KDIF3067XOLU0&transforms=resizep:400:400"
    },
    {
     "key": "1058142923",
@@ -230,7 +278,7 @@
     "story": "",
     "validFrom": "2026-12-03T05:00:00+00:00",
     "validTo": "2026-12-24T04:59:59+00:00",
-    "image": "https://flipp-image-retrieval.flipp.com/api/aHR0cDovL2Yud2lzaGFiaS5uZXQvcGFnZV9wZGZfaW1hZ2VzLzI0NjE0Nzg1L2Y2ZDFhNjdlLWVkYzctMTFmMS1iYTAzLWJlN2RjNmMwYmIxMy94X2xhcmdl?Policy=eyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly9mbGlwcC1pbWFnZS1yZXRyaWV2YWwuZmxpcHAuY29tL2FwaS9hSFIwY0RvdkwyWXVkMmx6YUdGaWFTNXVaWFF2Y0dGblpWOXdaR1pmYVcxaFoyVnpMekkwTmpFME56ZzFMMlkyWkRGaE5qZGxMV1ZrWXpjdE1URm1NUzFpWVRBekxXSmxOMlJqTm1Nd1ltSXhNeTk0WDJ4aGNtZGw~KiIsIkNvbmRpdGlvbiI6eyJEYXRlTGVzc1RoYW4iOnsiQVdTOkVwb2NoVGltZSI6MTc5ODU0MTQwOH19fV19&Signature=TSzY~nnn7fViKlby~ycjkPbMsLS~LagUPLNzUPSzFiua5MLFii4LXEX-K2DBRtN9zGsGchcSb0RPj-AIqtQacx~~1gcuBbS-zveEQn8yw1gXzOPsJaJKib7RCkpBz49DPJ4IjycN6i59esXNzsCUNoR4K-8FyA6uYy0gEdn~tfGnorlk3kK4PwwVUupZM5NrGkJnmk5ePqjN6y~qhO~mxdylSsuuZia4PlT46u-EQ4PeQiKVRQeDPZKOiX7zDL7dP1PG3X6rISANxTSDX0zPHi1l9hWFT5PbVsZaNZNVVEpgg7amoIKrVFWuvQCQrcRI5NR2zJOAHoduT8nLU4DJNg__&Key-Pair-Id=KDIF3067XOLU0&transforms=resizep:400:400"
+    "image": "https://flipp-image-retrieval.flipp.com/api/aHR0cDovL2Yud2lzaGFiaS5uZXQvcGFnZV9wZGZfaW1hZ2VzLzI0NjE0Nzg1L2Y2ZDFhNjdlLWVkYzctMTFmMS1iYTAzLWJlN2RjNmMwYmIxMy94X2xhcmdl?Policy=eyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly9mbGlwcC1pbWFnZS1yZXRyaWV2YWwuZmxpcHAuY29tL2FwaS9hSFIwY0RvdkwyWXVkMmx6YUdGaWFTNXVaWFF2Y0dGblpWOXdaR1pmYVcxaFoyVnpMekkwTmpFME56ZzFMMlkyWkRGaE5qZGxMV1ZrWXpjdE1URm1NUzFpWVRBekxXSmxOMlJqTm1Nd1ltSXhNeTk0WDJ4aGNtZGw~KiIsIkNvbmRpdGlvbiI6eyJEYXRlTGVzc1RoYW4iOnsiQVdTOkVwb2NoVGltZSI6MTc5ODYyOTM1OX19fV19&Signature=VfJr4u3l6HHpdM7SGJwRi9OzDvJNMYR9MX1T9fxPDX~bYPSIUFrRV4b75tvWplEcD-PfhnO4xpTTxuqxsaizzUX6e9f1~Fizjy-ymvHPWxjK~C2TznoDhY3nOeB2bYFq-wsPbIPwIbjuphfe0vxHcGatLimEDmCdOq-07evwcpaLn0zjDDw8jD4~~eKFXGc24EYtzVYxpayE11WqrY61PthKjQwD30A1SYrRofgcXAshCFIRsb5pojHIwxcftzMr9IJA6KMMJaqcxWjAwqXCdP5h3YmIfj6vuyf~wy~8ENVqJSzBHNQq127i60pT3xyyjsvxQ3eVHEf9BgKcHKuBWw__&Key-Pair-Id=KDIF3067XOLU0&transforms=resizep:400:400"
    }
   ],
   "greek-yogurt": [
@@ -296,7 +344,23 @@
     "story": "",
     "validFrom": "2026-12-17T05:00:00+00:00",
     "validTo": "2026-12-26T04:59:59+00:00",
-    "image": "https://f.wishabi.net/page_items/442899347/1796703242/extra_large.jpg"
+    "image": "https://flipp-image-retrieval.flipp.com/api/aHR0cDovL2Yud2lzaGFiaS5uZXQvcGFnZV9wZGZfaW1hZ2VzLzI0NjQxNjI0L2NjZDgyMTZhLWYyODktMTFmMS05MDRiLTllYTBhNTg4ZjlhNi94X2xhcmdl?Policy=eyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly9mbGlwcC1pbWFnZS1yZXRyaWV2YWwuZmxpcHAuY29tL2FwaS9hSFIwY0RvdkwyWXVkMmx6YUdGaWFTNXVaWFF2Y0dGblpWOXdaR1pmYVcxaFoyVnpMekkwTmpReE5qSTBMMk5qWkRneU1UWmhMV1l5T0RrdE1URm1NUzA1TURSaUxUbGxZVEJoTlRnNFpqbGhOaTk0WDJ4aGNtZGw~KiIsIkNvbmRpdGlvbiI6eyJEYXRlTGVzc1RoYW4iOnsiQVdTOkVwb2NoVGltZSI6MTc5ODU2NDIyMX19fV19&Signature=TZEZDDC0CeT5C2y5k5Fe5RszKczh8cK3oRcORf9u84QSUsLIzW1-xnsjSv7gMdO2s8CsJjF22DwMCW9H1By7sSS3XmILSDrCG2DgPXdGzj3fOn1dQNLjEglnLlvs5miED5kqQnzamyQZ9AbQ3-erdQ4N5rbAOdcwuOwpC0Xt~44e43dsZDkPlzHJpsgE577aWkCFTd7zuq54blaUwTMxM40~4YlxIdpQfxC7024sWOBlukp5qcG12zz8I6UoTvXXGotbpSB-CEesivpGuc8PIlQm7mSveGKy8rRUBu3~F7cy9mYgdmS61JTPhIBzx0E~k~EIJ1zY2EQ55v0fEhc8Lw__&Key-Pair-Id=KDIF3067XOLU0&transforms=resizep:400:400"
+   },
+   {
+    "key": "1062493472",
+    "item": "greek-yogurt",
+    "name": "Liberté Greek Yogurt 650-750 G or Pc Orange Juice 2.5 L",
+    "chain": "loblaws",
+    "merchant": "Loblaws",
+    "price": 7,
+    "priceText": "$7.00",
+    "unit": "",
+    "perLb": null,
+    "was": null,
+    "story": "",
+    "validFrom": "2026-12-26T05:00:00+00:00",
+    "validTo": "2026-12-30T04:59:59+00:00",
+    "image": "https://f.wishabi.net/page_items/444236914/1797651143/extra_large.jpg"
    },
    {
     "key": "1061050053",
@@ -360,7 +424,7 @@
     "story": "Rollback",
     "validFrom": "2026-12-17T05:00:00+00:00",
     "validTo": "2026-12-25T04:59:59+00:00",
-    "image": "https://f.wishabi.net/page_items/443135211/1797022878/extra_large.jpg"
+    "image": "https://flipp-image-retrieval.flipp.com/api/aHR0cDovL2Yud2lzaGFiaS5uZXQvcGFnZV9wZGZfaW1hZ2VzLzI0NjUzNzM1L2UwYjM5NmIyLWY0NDktMTFmMS1iY2JmLWJhYWEwMTQyZjMxMC94X2xhcmdl?Policy=eyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly9mbGlwcC1pbWFnZS1yZXRyaWV2YWwuZmxpcHAuY29tL2FwaS9hSFIwY0RvdkwyWXVkMmx6YUdGaWFTNXVaWFF2Y0dGblpWOXdaR1pmYVcxaFoyVnpMekkwTmpVek56TTFMMlV3WWpNNU5tSXlMV1kwTkRrdE1URm1NUzFpWTJKbUxXSmhZV0V3TVRReVpqTXhNQzk0WDJ4aGNtZGw~KiIsIkNvbmRpdGlvbiI6eyJEYXRlTGVzc1RoYW4iOnsiQVdTOkVwb2NoVGltZSI6MTc5ODU0ODM3OH19fV19&Signature=Z~6l-yc6XxaaDRpzI0fAM6QP9LS4kQy-iP2ZvCHYFxbLRlqyBkzV0rgFOxmL6uaW3~e-ZyZKCqZwtm7djQIRXwyBDCeL0mxaRHiJjT8LEDP9Eu0NKij~Q1LT8m9PxJZpNiE-6F9uS43iecRyYD8~Gnw1dTMy7h6mMohQ6TqTsnECqG4rU3Oo~~rddeRmZnZKBQtDAeiglOpZLD2z1l3iUmm9S3n76TTCPyFLrRxhjeB3ijYapAXsTMpRHDnSmxcpjYtBqvW95TLNbANVlxyZD0MeMjG31PtprRa7wNMemQ5H9SAZUSM9UP~a7gyJA~CcQW~ui3fxWzy6YpVNa2btCw__&Key-Pair-Id=KDIF3067XOLU0&transforms=resizep:400:400"
    },
    {
     "key": "1060999959",
@@ -380,22 +444,6 @@
    }
   ],
   "milk": [
-   {
-    "key": "1061721052",
-    "item": "milk",
-    "name": "Burnbrae Large Brown Eggs (1 Dozen) or Neilson Ultrafiltered Milk (1L)",
-    "chain": "shoppers",
-    "merchant": "Shoppers Drug Mart",
-    "price": 4.59,
-    "priceText": "$4.59",
-    "unit": "ea",
-    "perLb": null,
-    "was": null,
-    "story": "",
-    "validFrom": "2026-12-19T05:00:00+00:00",
-    "validTo": "2026-12-23T04:59:59+00:00",
-    "image": "https://f.wishabi.net/page_items/443879204/1797379331/extra_large.jpg"
-   },
    {
     "key": "1060325253",
     "item": "milk",
@@ -445,22 +493,6 @@
     "image": "https://f.wishabi.net/page_items/443593259/1797034723/extra_large.jpg"
    },
    {
-    "key": "1061721072",
-    "item": "milk",
-    "name": "Neilson Milk",
-    "chain": "shoppers",
-    "merchant": "Shoppers Drug Mart",
-    "price": 6.44,
-    "priceText": "$6.44",
-    "unit": "ea",
-    "perLb": null,
-    "was": null,
-    "story": "",
-    "validFrom": "2026-12-19T05:00:00+00:00",
-    "validTo": "2026-12-23T04:59:59+00:00",
-    "image": "https://f.wishabi.net/page_items/443879208/1797379335/extra_large.jpg"
-   },
-   {
     "key": "1061261091",
     "item": "milk",
     "name": "Khaas 6% Milk",
@@ -491,6 +523,22 @@
     "validFrom": "2026-12-17T05:00:00+00:00",
     "validTo": "2026-12-25T04:59:59+00:00",
     "image": "https://f.wishabi.net/page_items/443180771/1796941611/extra_large.jpg"
+   },
+   {
+    "key": "1062470531",
+    "item": "milk",
+    "name": "Neilson Organic Milk, 2000 Ml",
+    "chain": "superstore",
+    "merchant": "Real Canadian Superstore",
+    "price": 7.25,
+    "priceText": "$7.25",
+    "unit": "",
+    "perLb": null,
+    "was": null,
+    "story": "",
+    "validFrom": "2026-12-24T05:00:00+00:00",
+    "validTo": "2026-12-31T04:59:59+00:00",
+    "image": "https://flipp-image-retrieval.flipp.com/api/aHR0cDovL2Yud2lzaGFiaS5uZXQvcGFnZV9wZGZfaW1hZ2VzLzI0NzA2NzQ3LzdhZWQ5NzdlLWZiMWYtMTFmMS05YTJmLTRhODAzNzAwMWNjNS94X2xhcmdl?Policy=eyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly9mbGlwcC1pbWFnZS1yZXRyaWV2YWwuZmxpcHAuY29tL2FwaS9hSFIwY0RvdkwyWXVkMmx6YUdGaWFTNXVaWFF2Y0dGblpWOXdaR1pmYVcxaFoyVnpMekkwTnpBMk56UTNMemRoWldRNU56ZGxMV1ppTVdZdE1URm1NUzA1WVRKbUxUUmhPREF6TnpBd01XTmpOUzk0WDJ4aGNtZGw~KiIsIkNvbmRpdGlvbiI6eyJEYXRlTGVzc1RoYW4iOnsiQVdTOkVwb2NoVGltZSI6MTc5ODYwNzAwMn19fV19&Signature=pJc60X9JM8zSOXsdefPjQ6YjLQx~59UT4L10dbuISzrP~yHhhC32QeegyjtZtCv9AGhRAvSgsyuA4j2SBsiyZt9xRUh~W29~i0EbTIUwTtzyjhXlzlDV10oHtBtPFcRmNpYzjx7Y0kEDY89EUV-lYWr6o4ydw1G7rNI4tIYcA4y9ELltpR9Cwek62yqBmJz155J1qBLV8Hi3LV~j08NRcj9ysQt8McJQViD-VEe72Yj3yYDgKB0rJ~DvZFg7v2-YBJlou5JUeug3IxA95Foqxwz1mL2nnLoYwbap04ZGyRO1aqLoUjBjtb0bWA4PVqihBtFzNFBDxpw3QNrXQGB3PQ__&Key-Pair-Id=KDIF3067XOLU0&transforms=resizep:400:400"
    }
   ],
   "bananas": [],
@@ -509,7 +557,7 @@
     "story": "",
     "validFrom": "2026-12-17T05:00:00+00:00",
     "validTo": "2027-01-14T04:59:59+00:00",
-    "image": "https://flipp-image-retrieval.flipp.com/api/aHR0cDovL2Yud2lzaGFiaS5uZXQvcGFnZV9wZGZfaW1hZ2VzLzI0Njc3MzYzL2NkNWM2MDNhLWY2YjUtMTFmMS1iZjYyLWY2MGY2NjNjZmE3Ny94X2xhcmdl?Policy=eyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly9mbGlwcC1pbWFnZS1yZXRyaWV2YWwuZmxpcHAuY29tL2FwaS9hSFIwY0RvdkwyWXVkMmx6YUdGaWFTNXVaWFF2Y0dGblpWOXdaR1pmYVcxaFoyVnpMekkwTmpjM016WXpMMk5rTldNMk1ETmhMV1kyWWpVdE1URm1NUzFpWmpZeUxXWTJNR1kyTmpOalptRTNOeTk0WDJ4aGNtZGw~KiIsIkNvbmRpdGlvbiI6eyJEYXRlTGVzc1RoYW4iOnsiQVdTOkVwb2NoVGltZSI6MTc5ODU0MzExOH19fV19&Signature=baP-mC2kUJ0qC0bCkqk98c10EXFYvK2xUtyclqpC3l1cfr3eRXKDw6BXZHXO5a5rsOB3ezAY8n8aSdavswM0W~I4T7elyhGRufEFn9ksizBn8p1R0qn9LIkQlBAxrSDjreV8b0nfMjZwwCGuyPMsD0AoOmrfarRZrA2HlAbcOWRiHRwVdv9x~j6Y4e6vjqOJQVNi7yfkldbZ9hGOgbAj31FD-qPi2TgwuAtqPJTXfZWf0GaoN~FKZDpgV~-3qAMcutkkgIJFwbfJnM906yveWuiLG10abzbpK-4f~Kr601q5Nmnv1xkjfVyAxq728sHeynAeTOVmEZGskGUWuIONAA__&Key-Pair-Id=KDIF3067XOLU0&transforms=resizep:400:400"
+    "image": "https://f.wishabi.net/page_items/443694759/1797207526/extra_large.jpg"
    },
    {
     "key": "1061050881",
@@ -544,6 +592,22 @@
     "image": "https://f.wishabi.net/page_items/443593137/1797034720/extra_large.jpg"
    },
    {
+    "key": "1062470010",
+    "item": "rice-cakes",
+    "name": "Drizzilicious Mini Rice Cake, 113 G",
+    "chain": "superstore",
+    "merchant": "Real Canadian Superstore",
+    "price": 5.5,
+    "priceText": "$5.50",
+    "unit": "",
+    "perLb": null,
+    "was": null,
+    "story": "",
+    "validFrom": "2026-12-26T05:00:00+00:00",
+    "validTo": "2026-12-30T04:59:59+00:00",
+    "image": "https://f.wishabi.net/page_items/444241048/1797646265/extra_large.jpg"
+   },
+   {
     "key": "1062164905",
     "item": "rice-cakes",
     "name": "Yedason Black Sesame Rice Cake",
@@ -557,7 +621,7 @@
     "story": "SAVE $3",
     "validFrom": "2026-12-18T05:00:00+00:00",
     "validTo": "2026-12-25T04:59:59+00:00",
-    "image": "https://flipp-image-retrieval.flipp.com/api/aHR0cDovL2Yud2lzaGFiaS5uZXQvcGFnZV9pdGVtcy80NDQwNzI5NzUvMTc5NzUzMTE5MS9leHRyYV9sYXJnZS5qcGc?Policy=eyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly9mbGlwcC1pbWFnZS1yZXRyaWV2YWwuZmxpcHAuY29tL2FwaS9hSFIwY0RvdkwyWXVkMmx6YUdGaWFTNXVaWFF2Y0dGblpWOXBkR1Z0Y3k4ME5EUXdOekk1TnpVdk1UYzVOelV6TVRFNU1TOWxlSFJ5WVY5c1lYSm5aUzVxY0djPyoiLCJDb25kaXRpb24iOnsiRGF0ZUxlc3NUaGFuIjp7IkFXUzpFcG9jaFRpbWUiOjE3OTg1NDMzNDJ9fX1dfQ__&Signature=AEIPwjr1N7F6SOqQHzSDjvxh-h1pFXa2ooJee6993T1Q9HlYJjCfuY26W5oo3gA4cZaQIa1mirkInPhDigpGmmdMUi~6YYtOVueTCuTMf6KN15Nbm7F8r-juMqeI3dEJX6uArDUc2cHTNSWkoZBGs60wEMtfDlLC1Q7qGfSx9bpQFGTjtLNpiQfNmDENMmVbRZEduEibVT8lYNwNMiJli~A5vXHnF8vDtIBLbMGSuelYlNN4zI6RR9kEe85YoztJDMaRUknPCAxQ4wiBk~NGtw2Twxrpeicqcgx-BzMevij4DtxtPX4BZjmPCbnFythh3t7IPOx2o0zd1G1GhMZ6cg__&Key-Pair-Id=KDIF3067XOLU0&transforms=resizep:400:400"
+    "image": "https://flipp-image-retrieval.flipp.com/api/aHR0cDovL2Yud2lzaGFiaS5uZXQvcGFnZV9pdGVtcy80NDQwNzI5NzUvMTc5NzUzMTE5MS9leHRyYV9sYXJnZS5qcGc?Policy=eyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly9mbGlwcC1pbWFnZS1yZXRyaWV2YWwuZmxpcHAuY29tL2FwaS9hSFIwY0RvdkwyWXVkMmx6YUdGaWFTNXVaWFF2Y0dGblpWOXBkR1Z0Y3k4ME5EUXdOekk1TnpVdk1UYzVOelV6TVRFNU1TOWxlSFJ5WVY5c1lYSm5aUzVxY0djPyoiLCJDb25kaXRpb24iOnsiRGF0ZUxlc3NUaGFuIjp7IkFXUzpFcG9jaFRpbWUiOjE3OTg2MjkzNjh9fX1dfQ__&Signature=MwQ0DOVUE3Hlv6DEtITh03n64tw0ksaroC-d33nLVz~SJJI2uxeWnJKuC5uj36zNGSCr9SuQSzlHRoUQoSi1qnXn3v0FzsHOJUtCxfbc2ugRukGUlrtG1u2O1jQxYpX5PM2ZGL3uAMjFpN2De5ixnjEE~apORIn04Ux-P5PiNT1BXXp97JVu2C9xJwXObztDCOpADEsVv8ugosaJjS72PnT8nmhOTVtDxSn2Fq27EQeZTV2HzpLbtRlznBPP45tzqfi6AB5YU3dtJh5ZwhfsdL3P6CzTXtgivHvK75uKrs~MgVw74ODbV9fJb~NnKqXHFfRcEQz1nQwGH6F7U6UwNA__&Key-Pair-Id=KDIF3067XOLU0&transforms=resizep:400:400"
    }
   ],
   "custom-fibre-one": []
